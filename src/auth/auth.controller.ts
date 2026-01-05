@@ -1,0 +1,26 @@
+import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
+import { LoginAdminDto } from 'src/admin-users/dto/login-admin.dto';
+import { AuthService } from './auth.service';
+import { ApiBody, ApiOperation, ApiResponse} from '@nestjs/swagger';
+import { ChangePasswordDto} from './dto/change-password.dto';
+import { AuthGaurd } from './gaurd/auth.gaurd';
+
+@Controller('auth')
+export class AuthController {
+
+    constructor(private authService:AuthService){}
+
+   @ApiBody({type:LoginAdminDto})
+   @Post('/login')
+   async login(@Body() loginAdminDto:LoginAdminDto){
+        const adminUser=await this.authService.validateAdmin(loginAdminDto.email,loginAdminDto.password);
+        return adminUser;
+    }
+
+    @ApiBody({type:ChangePasswordDto})
+    @Post('/change-password')
+    @UseGuards(AuthGaurd)
+    async changePassword(@Body() changePasswordDto:ChangePasswordDto,@Req() request:any){
+        return await this.authService.changePassword(changePasswordDto.oldPassword,changePasswordDto.newPassword,request.user.sub);
+    }
+}

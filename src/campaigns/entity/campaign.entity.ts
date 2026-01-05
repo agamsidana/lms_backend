@@ -1,0 +1,31 @@
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { CampaignType } from "../enum/campaign-type.enum";
+import { DiscountCouponEntity } from "src/coupons/entity/discount-coupon.entity";
+
+
+@Entity()
+export class CampaignEntity{
+    @PrimaryGeneratedColumn()
+    id:number;
+
+    @Column()
+    name:string;
+
+    @Column({nullable:true})
+    description:string;
+
+    @Column({type:'enum',enum:CampaignType})
+    type:CampaignType;
+
+    @Column({default:true})
+    isActive:Boolean;
+
+    @Column({nullable:true})
+    startDate:Date;
+
+    @Column({nullable:true})
+    endDate:Date;
+
+    @OneToOne(()=>DiscountCouponEntity,(discount)=> discount.campaign,{cascade:true})
+    discount:DiscountCouponEntity;
+}

@@ -1,0 +1,4 @@
+export enum AdminRoles{
+    SUPER_ADMIN="SUPER_ADMIN",
+    MARKETING_ADMIN="MARkETING_ADMIN",
+}
