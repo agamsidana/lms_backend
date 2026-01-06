@@ -2,6 +2,7 @@ import { ApiProperty, ApiSchema } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsDefined, IsISO8601, IsOptional, IsString, ValidateNested } from "class-validator";
 import { DiscountDto } from "src/coupons/dto/discount.dto";
+import { DiscountCategory } from "src/coupons/enum/discount-category.enum";
 
 @ApiSchema({name:'CreateDiscountCampaignRequest'})
 export class CreateDiscountCampaignDto{
@@ -23,7 +24,7 @@ export class CreateDiscountCampaignDto{
     @IsISO8601()
     endDate:string;
 
-    @ApiProperty({type:DiscountDto,example:{type:'percent'}})
+    @ApiProperty({type:DiscountDto,example:{type:'percent',DiscountCategory:'Order discount'}})
     @IsDefined()
     @ValidateNested()
     @Type(()=>DiscountDto)

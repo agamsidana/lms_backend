@@ -1,0 +1,8 @@
+export enum RuleType{
+    WHOLE_CART="WHOLE_CART",
+    BULK="BULK",
+    CATEGORY="CATEGORY",
+    PRODUCT="PRODUCT",
+    BRAND="BRAND",
+    CART_CUSTOM="CART_CUSTOM"
+}

@@ -35,7 +35,11 @@ async function bootstrap() {
 
   app.useGlobalInterceptors(new ClassSerializerInterceptor(new Reflector()));
 
-  app.useGlobalPipes(new ValidationPipe());
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist:true,
+    forbidNonWhitelisted:true,
+    transform:true
+  }));
   await app.listen(process.env.PORT ?? 3000,'0.0.0.0');
 }
 bootstrap();
