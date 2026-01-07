@@ -13,6 +13,7 @@ import { OrderRuleEntity } from './coupons/entity/order/order-rule.entity';
 import { WholeCartEntity } from './coupons/entity/order/whole-cart.entity';
 import { CartTotalCustomEntity } from './coupons/entity/order/cart-total-custom.entity';
 import { BulkPurchaseEntity } from './coupons/entity/order/bulk-purchase.entity';
+import { ShippingRuleEntity } from './coupons/entity/shipping/shipping-rule.entity';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -21,8 +22,8 @@ import { BulkPurchaseEntity } from './coupons/entity/order/bulk-purchase.entity'
     host:'localhost',
     username:'root',
     password:'agam@1234',
-    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity],
-    synchronize:true,
+    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity],
+    synchronize:false,
   }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule,],
   controllers: [ServiceController],
   providers: [],

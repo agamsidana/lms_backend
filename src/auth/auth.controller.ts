@@ -1,7 +1,7 @@
 import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { LoginAdminDto } from 'src/admin-users/dto/login-admin.dto';
 import { AuthService } from './auth.service';
-import { ApiBody, ApiOperation, ApiResponse} from '@nestjs/swagger';
+import { ApiBody, ApiHeader, ApiOperation, ApiResponse} from '@nestjs/swagger';
 import { ChangePasswordDto} from './dto/change-password.dto';
 import { AuthGaurd } from './gaurd/auth.gaurd';
 

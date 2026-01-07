@@ -15,13 +15,13 @@ export class OrderRuleEntity{
     @Column({type:'enum',enum:RuleType})
     ruleType:RuleType;
 
-    @OneToOne(()=>WholeCartEntity,(wholeCart)=>wholeCart.orderRule,{cascade:true})
+    @OneToOne(()=>WholeCartEntity,(wholeCart)=>wholeCart.orderRule,{cascade:['insert','remove']})
     wholeCart:WholeCartEntity;
 
-    @OneToOne(()=>CartTotalCustomEntity,(cartcustom)=>cartcustom.orderRule,{cascade:true})
+    @OneToOne(()=>CartTotalCustomEntity,(cartcustom)=>cartcustom.orderRule,{cascade:['insert','remove']})
     cartTotalCustom:CartTotalCustomEntity;
 
-    @OneToOne(()=>BulkPurchaseEntity,(bulkPurchase)=>bulkPurchase.orderRule,{cascade:true})
+    @OneToOne(()=>BulkPurchaseEntity,(bulkPurchase)=>bulkPurchase.orderRule,{cascade:['insert','remove']})
     bulkPurchase:BulkPurchaseEntity;
 
     @OneToOne(()=>DiscountCouponEntity,(DiscountCoupon)=>DiscountCoupon.orderRule)

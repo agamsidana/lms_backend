@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CampaignEntity } from './entity/campaign.entity';
 import { Repository } from 'typeorm';
@@ -14,6 +14,9 @@ import { BulkPurchaseEntity } from 'src/coupons/entity/order/bulk-purchase.entit
 import { WholeCartRuleDto } from 'src/coupons/dto/whole-cart-rule.dto';
 import { CartTotalCustomRuleDto } from 'src/coupons/dto/cart-total-custom-rule.dto';
 import { BulkPurchaseRuleDto } from 'src/coupons/dto/bulk-purchase-rule.dto';
+import { ShippingRuleEntity } from 'src/coupons/entity/shipping/shipping-rule.entity';
+import { FreeShippingRuleDto } from 'src/coupons/dto/freeshipping-rule.dto';
+import { DiscountCategory } from 'src/coupons/enum/discount-category.enum';
 
 @Injectable()
 export class CampaignsService {
@@ -21,6 +24,8 @@ export class CampaignsService {
 
     async createDiscountCampaign(createDiscountCampaignDto:CreateDiscountCampaignDto){
 
+        // Step-1- Create Campaign(top-level container) it only
+        // knows basic info plus type
         const discountCampaign=this.campaignEntityRepository.create({
             name:createDiscountCampaignDto.name,
             description:createDiscountCampaignDto.description,
@@ -30,29 +35,41 @@ export class CampaignsService {
         });
 
 
+        // Step-2- Create Discount Coupon
+        // discount defines: 1) percent/amount 2) category-order/shipping
         const discount=new DiscountCouponEntity()
         discount.type=createDiscountCampaignDto.discountDetails.type;
         discount.discountCategory=createDiscountCampaignDto.discountDetails.discountCategory;
 
+        //Step-3- Extract Rule Dto
+        // Rule Dto decides which rule applies
         const ruleDto=createDiscountCampaignDto.discountDetails.rule;
+        //Rule category must match discount category
         if(ruleDto.category!==discount.discountCategory){
             throw new BadRequestException('Discount category and rule Category must match');
         }
 
+        //Step-4 Order-based Rules
+        //orderRule exists Only for Order Category
         const orderRule=new OrderRuleEntity();
         orderRule.ruleType=ruleDto.ruleType;
 
         switch(ruleDto.ruleType){
+            //WholeCartDiscount
             case RuleType.WHOLE_CART:{
+               //validate ruleConfig against Dto
                const validated=validateWithDto(WholeCartRuleDto,ruleDto.ruleConfig);
 
+               //map validated config to entity
                const wholeCart=new WholeCartEntity();
                Object.assign(wholeCart,validated);
 
+               //attach rule implementation
                orderRule.wholeCart=wholeCart;
                break;
             }
 
+            //CartTotalCustom
             case RuleType.CART_CUSTOM:{
                 const validated=validateWithDto(CartTotalCustomRuleDto,ruleDto.ruleConfig);
 
@@ -62,9 +79,10 @@ export class CampaignsService {
                 orderRule.cartTotalCustom=cartCustom;
                 break;
             }
-
+            
+            //BulkPurchase
             case RuleType.BULK:{
-                const validated=validateWithDto(BulkPurchaseRuleDto,ruleDto.ruleConfig)
+                const validated=validateWithDto(BulkPurchaseRuleDto,ruleDto.ruleConfig);
 
                 const bulk=new BulkPurchaseEntity();
                 Object.assign(bulk,validated);
@@ -73,9 +91,40 @@ export class CampaignsService {
                 break;
             }
 
+            //FreeShipping
+            case RuleType.FREE_SHIPPING:{
+                const validate=validateWithDto(FreeShippingRuleDto,ruleDto.ruleConfig);
+
+                //shipping has its own rule entity(not orderRule)
+                const shippingRule=new ShippingRuleEntity();
+                shippingRule.ruleType=RuleType.FREE_SHIPPING;
+
+                Object.assign(shippingRule,validate);
+
+                //Link shipping Rule to Discount
+                discount.shippingRule=shippingRule;
+                break;
+            }
+
         }
-       discount.orderRule=orderRule;
+
+       // we have created orderRule entity every time but attached/save only when Order Category
+       if(discount.discountCategory===DiscountCategory.ORDER) discount.orderRule=orderRule;
+       //Campaign->Discount
        discountCampaign.discount=discount;
-       return await this.campaignEntityRepository.save(discountCampaign)
+       //Cascade saves:Campaign->Discount->Rule->Concrete Rule
+       return await this.campaignEntityRepository.save(discountCampaign);
+    }
+    
+    async findCampaigns(){
+        return await this.campaignEntityRepository.find();
+    }
+
+    async deleteOneCampaign(id:number){
+        const campaign=await this.campaignEntityRepository.findOneBy({id});
+        if(!campaign){
+            throw new NotFoundException('campaign not found');
+        }
+        return await this.campaignEntityRepository.delete(id);
     }
 }

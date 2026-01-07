@@ -26,6 +26,6 @@ export class CampaignEntity{
     @Column({nullable:true})
     endDate:Date;
 
-    @OneToOne(()=>DiscountCouponEntity,(discount)=> discount.campaign,{cascade:true})
+    @OneToOne(()=>DiscountCouponEntity,(discount)=> discount.campaign,{cascade:['insert','remove']})
     discount:DiscountCouponEntity;
 }
