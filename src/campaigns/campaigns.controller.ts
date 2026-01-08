@@ -3,13 +3,15 @@ import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
 import { ApiBody,ApiHeader } from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
+import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
+import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
 
 @Controller('campaigns')
 export class CampaignsController {
-    constructor(private campaignsService:CampaignsService){}
+    constructor(private campaignsService:CampaignsService,private campaignEvaluationService:CampaingEvaluationService){}
 
     @ApiBody({type:CreateDiscountCampaignDto})
-    @UseGuards(AuthGaurd)
+    // @UseGuards(AuthGaurd)
     @Post('/discount')
     async createDiscountCampaign(@Body() createDiscountCampaignDto:CreateDiscountCampaignDto){
        return await this.campaignsService.createDiscountCampaign(createDiscountCampaignDto);
@@ -21,10 +23,21 @@ export class CampaignsController {
         return await this.campaignsService.findCampaigns()
     }
 
-    // getting internal server error due to foreign key contraint
+    @Get(':id')
+    @UseGuards(AuthGaurd)
+    async findOneCampaign(@Param('id',ParseIntPipe) id:number){
+        return await this.campaignsService.findOneCampaign(id);
+    }
+
+    // getting internal server error due to foreign key contraint(to be fixed)
     @UseGuards(AuthGaurd)
     @Delete(':id')
     async deleteOneCampaign(@Param('id',ParseIntPipe) id:number){
         return await this.campaignsService.deleteOneCampaign(id);
+    }
+
+    @Post('/evaluate')
+    evaluateCampaign(@Body() evaluateDiscountDto:EvaluateDiscountDto){
+        return this.campaignEvaluationService.evaluate(evaluateDiscountDto);
     }
 }

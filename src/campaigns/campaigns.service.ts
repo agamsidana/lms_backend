@@ -120,11 +120,18 @@ export class CampaignsService {
         return await this.campaignEntityRepository.find();
     }
 
+    async findOneCampaign(id:number){
+        const campaign=await this.campaignEntityRepository.findOneBy({id});
+        if(!campaign) throw new NotFoundException('campaign not found');
+        return campaign;
+    }
+
     async deleteOneCampaign(id:number){
         const campaign=await this.campaignEntityRepository.findOneBy({id});
         if(!campaign){
             throw new NotFoundException('campaign not found');
         }
-        return await this.campaignEntityRepository.delete(id);
+
+        return await this.campaignEntityRepository.remove(campaign);
     }
 }

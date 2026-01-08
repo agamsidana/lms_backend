@@ -1,4 +1,24 @@
-import { IsNumber, IsOptional, ValidateIf } from "class-validator";
+import { IsNumber, IsOptional, ValidateIf,ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments, Validate} from "class-validator";
+
+@ValidatorConstraint({name:'bulkPurchaseDiscountLogic',async:false})
+class bulkPurchaseDiscountLogicValidator implements ValidatorConstraintInterface{
+    validate( _: any, args: ValidationArguments):boolean {
+
+        const o=args.object as BulkPurchaseRuleDto;
+
+        const hasPercent=o.percent;
+        const hasAmount=o.amount;
+
+        if(!hasPercent && !hasAmount) return false;
+        if(hasPercent && hasAmount) return false;
+
+        return true;
+    }
+
+    defaultMessage(): string {
+        return "Bulk Purchase Rule Invalid: 1) provide either amount or percent. 2) Do not combine both amount and percent"
+    }
+}
 
 export class BulkPurchaseRuleDto{
 
@@ -17,4 +37,7 @@ export class BulkPurchaseRuleDto{
     @IsNumber()
     @IsOptional()
     amount:number;
+
+    @Validate(bulkPurchaseDiscountLogicValidator)
+    private _:any;
 }
