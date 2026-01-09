@@ -1,7 +1,8 @@
 import { EvaluateDiscountDto } from "src/campaigns/evaluation/dto/evaluate-discount.dto";
+import { EvaluateInputDto } from "src/campaigns/evaluation/dto/evaluate-input.dto";
 import { WholeCartEntity } from "src/coupons/entity/order/whole-cart.entity";
 
-export function evaluateWholeCart(wholeCartEntity:WholeCartEntity,evaluateDiscountDto:EvaluateDiscountDto){
+export function evaluateWholeCart(wholeCartEntity:WholeCartEntity,evaluateInputDto:EvaluateInputDto){
 
     let discountAmount:number=0;
 
@@ -12,7 +13,7 @@ export function evaluateWholeCart(wholeCartEntity:WholeCartEntity,evaluateDiscou
 
     // if percent present it means type is percent 
     else if(wholeCartEntity.percent){
-        const perDiscount=(evaluateDiscountDto.cartTotal)*wholeCartEntity.percent/100;
+        const perDiscount=(evaluateInputDto.cartTotal)*wholeCartEntity.percent/100;
         console.log(perDiscount);
         discountAmount=Math.min(perDiscount,wholeCartEntity.upto);
     }

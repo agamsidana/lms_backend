@@ -1,11 +1,12 @@
 import { EvaluateDiscountDto } from "src/campaigns/evaluation/dto/evaluate-discount.dto";
+import { EvaluateInputDto } from "src/campaigns/evaluation/dto/evaluate-input.dto";
 import { BulkPurchaseEntity } from "src/coupons/entity/order/bulk-purchase.entity";
 
-export function evaluateBulkPurchase(bulkPurchaseEntity:BulkPurchaseEntity,evaluateDiscountDto:EvaluateDiscountDto){
+export function evaluateBulkPurchase(bulkPurchaseEntity:BulkPurchaseEntity,evaluateInputDto:EvaluateInputDto){
     
     // If amount is present means calculate according to flat
     if(bulkPurchaseEntity.amount){
-        if(evaluateDiscountDto.cartTotal>=bulkPurchaseEntity.minOrderValue && evaluateDiscountDto.itemsCount===bulkPurchaseEntity.noOfItems){
+        if(evaluateInputDto.cartTotal>=bulkPurchaseEntity.minOrderValue && evaluateInputDto.itemsCount===bulkPurchaseEntity.noOfItems){
             return {eligible:true,discountAmount:bulkPurchaseEntity.amount,freeShipping:false};
         }
         else{
@@ -15,8 +16,8 @@ export function evaluateBulkPurchase(bulkPurchaseEntity:BulkPurchaseEntity,evalu
 
     // if percent is present means calculate according to percent
     else if(bulkPurchaseEntity.percent){
-        if(evaluateDiscountDto.cartTotal>=bulkPurchaseEntity.minOrderValue && evaluateDiscountDto.itemsCount===bulkPurchaseEntity.noOfItems){
-            const perDiscount=(evaluateDiscountDto.cartTotal)*bulkPurchaseEntity.percent/100;
+        if(evaluateInputDto.cartTotal>=bulkPurchaseEntity.minOrderValue && evaluateInputDto.itemsCount===bulkPurchaseEntity.noOfItems){
+            const perDiscount=(evaluateInputDto.cartTotal)*bulkPurchaseEntity.percent/100;
             return {eligible:true,discountAmount:perDiscount,freeShipping:false};
         }
         else{

@@ -5,6 +5,7 @@ import { ApiBody} from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
+import { EvaluateInputDto } from './evaluation/dto/evaluate-input.dto';
 
 @Controller('campaigns')
 export class CampaignsController {
@@ -39,5 +40,10 @@ export class CampaignsController {
     @Post('/evaluate')
     evaluateCampaign(@Body() evaluateDiscountDto:EvaluateDiscountDto){
         return this.campaignEvaluationService.evaluate(evaluateDiscountDto);
+    }
+
+    @Post('/evaluate-all')
+    evaluateAllCampaigns(@Body() evaluateInputDto:EvaluateInputDto){
+        return this.campaignEvaluationService.evaluateAll(evaluateInputDto);
     }
 }
