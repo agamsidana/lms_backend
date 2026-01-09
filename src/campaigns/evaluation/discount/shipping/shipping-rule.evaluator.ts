@@ -9,6 +9,6 @@ export function evaluateShippingRule(shippingRuleEntity:ShippingRuleEntity,evalu
 
     switch(ruleType){
         case RuleType.FREE_SHIPPING:
-            evaluateFreeShipping();
+            return evaluateFreeShipping(shippingRuleEntity,evaluateDiscountDto);
     }
 }

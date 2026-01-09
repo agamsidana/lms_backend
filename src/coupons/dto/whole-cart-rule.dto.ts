@@ -1,5 +1,7 @@
-import { IsNumber,IsOptional,Max,Validate,ValidateIf} from "class-validator";
+import { IsEnum, IsNumber,IsOptional,Max,Validate,ValidateIf} from "class-validator";
 import { ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments } from "class-validator";
+import { DiscountCategory } from "../enum/discount-category.enum";
+import { DiscountType } from "../enum/discount-type.enum";
 
 @ValidatorConstraint({name:'wholeCartDiscountLogin',async:false})
 class wholeCartDiscountLogicValidator implements ValidatorConstraintInterface{
@@ -7,6 +9,16 @@ class wholeCartDiscountLogicValidator implements ValidatorConstraintInterface{
     validate( _: any, args: ValidationArguments):boolean {
 
         const o=args.object as WholeCartRuleDto;
+
+        const valueType=o.valueType;
+
+        if(valueType=="PERCENT"){
+            if(o.amount) return false;
+        }
+
+        if(valueType=="AMOUNT"){
+            if(o.percent) return false;
+        }
 
         const hasAmount=o.amount;
         const hasPercent=o.percent;
@@ -20,12 +32,15 @@ class wholeCartDiscountLogicValidator implements ValidatorConstraintInterface{
     }
 
     defaultMessage():string{
-        return `Whole cart Rule Invalid: 1) provide either amount or percent 2) Do not combine both amount and percent`
+        return `Whole cart Rule Invalid: 1) provide either amount or percent 2) Do not combine both amount and percent 3) valueType must match provided fields`
     }
 
 }
 
 export class WholeCartRuleDto{
+
+    @IsEnum(DiscountType)
+    valueType:DiscountType;
 
     @ValidateIf(o=> o.amount===undefined)
     @IsOptional()

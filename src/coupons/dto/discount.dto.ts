@@ -8,11 +8,6 @@ import { RuleDto } from "./rule.dto";
 export class DiscountDto{
 
     @ApiProperty()
-    @Transform(({value})=> value.toUpperCase())
-    @IsEnum(DiscountType)
-    type:DiscountType;
-
-    @ApiProperty()
     @IsEnum(DiscountCategory)
     discountCategory:DiscountCategory;
 

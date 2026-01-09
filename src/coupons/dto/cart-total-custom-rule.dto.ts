@@ -1,4 +1,5 @@
-import { IsNumber, IsOptional, ValidateIf,ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments, Validate } from "class-validator";
+import { IsNumber, IsOptional, ValidateIf,ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments, Validate, IsEnum } from "class-validator";
+import { DiscountType } from "../enum/discount-type.enum";
 
 @ValidatorConstraint({name:'cartTotalCustomDiscountLogic', async:false})
 class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
@@ -8,6 +9,16 @@ class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
         console.log('entered');
 
         const o=args.object as CartTotalCustomRuleDto;
+
+        const valueType=o.valueType;
+
+        if(valueType=="AMOUNT"){
+            if(o.minPercent || o.maxPercent) return false;
+        }
+
+        if(valueType=="PERCENT"){
+            if(o.minAmount || o.maxAmount) return false;
+        }
 
         const hasMinAmount=o.minAmount;
         const hasMaxAmount=o.maxAmount;
@@ -33,7 +44,7 @@ class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
     }
 
     defaultMessage(): string {
-        return "Cart Total Custom Rule Invalid: 1) provide either minAmount and maxAmount OR minPercent and maxPercent 2) Do not combine percent fields and amount fields";
+        return "Cart Total Custom Rule Invalid: 1) provide either minAmount and maxAmount OR minPercent and maxPercent 2) Do not combine percent fields and amount fields 3) valueType must match provided fields" ;
     }
 
 }
@@ -45,6 +56,9 @@ export class CartTotalCustomRuleDto{
 
     @IsNumber()
     upto:number;
+
+    @IsEnum(DiscountType)
+    valueType:DiscountType;
 
     @IsNumber()
     orderValue:number;

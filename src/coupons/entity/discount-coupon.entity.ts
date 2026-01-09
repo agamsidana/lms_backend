@@ -10,10 +10,7 @@ export class DiscountCouponEntity{
 
     @PrimaryGeneratedColumn()
     id:number;
-
-    @Column({type:'enum',enum:DiscountType})
-    type:DiscountType;
-
+    
     @Column({type:'enum',enum:DiscountCategory})
     discountCategory:DiscountCategory;
 

@@ -36,9 +36,8 @@ export class CampaignsService {
 
 
         // Step-2- Create Discount Coupon
-        // discount defines: 1) percent/amount 2) category-order/shipping
+        // discount defines:1) category-order/shipping
         const discount=new DiscountCouponEntity()
-        discount.type=createDiscountCampaignDto.discountDetails.type;
         discount.discountCategory=createDiscountCampaignDto.discountDetails.discountCategory;
 
         //Step-3- Extract Rule Dto

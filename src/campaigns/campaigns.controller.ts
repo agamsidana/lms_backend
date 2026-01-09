@@ -1,7 +1,7 @@
 import { Controller,Body, Post,UseGuards, Get, Delete, Param, ParseIntPipe } from '@nestjs/common';
 import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
-import { ApiBody,ApiHeader } from '@nestjs/swagger';
+import { ApiBody} from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';

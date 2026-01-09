@@ -18,7 +18,7 @@ export class DiscountEvaluationService{
                 break;
                 
             case DiscountCategory.SHIPPING:
-                evaluateShippingRule(discountEntity.shippingRule,evaluateDiscountDto);
+                return evaluateShippingRule(discountEntity.shippingRule,evaluateDiscountDto);
                 break;    
         }
     }

@@ -54,6 +54,5 @@ export class CampaingEvaluationService{
                return this.discountEvaluationService.evaluateDiscount(campaign.discount,evaluateDiscountDto);
         }
 
-
     }
 }
