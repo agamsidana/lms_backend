@@ -3,6 +3,7 @@ import { Type } from "class-transformer";
 import { IsDefined, IsISO8601, IsOptional, IsString, ValidateNested } from "class-validator";
 import { DiscountDto } from "src/coupons/dto/discount.dto";
 import { DiscountCategory } from "src/coupons/enum/discount-category.enum";
+import { CreateNotificationDto } from "src/notification/dto/create-notification.dto";
 import { RedemptionRulesDto } from "src/redemption/dto/redemption-rules.dto";
 
 @ApiSchema({name:'CreateDiscountCampaignRequest'})
@@ -36,4 +37,10 @@ export class CreateDiscountCampaignDto{
     @ValidateNested()
     @Type(()=>RedemptionRulesDto)
     redemptionRules:RedemptionRulesDto;
+
+    @ApiProperty({type:()=>CreateNotificationDto})
+    @IsDefined()
+    @ValidateNested()
+    @Type(()=>CreateNotificationDto)
+    notification:CreateNotificationDto;
 }

@@ -18,6 +18,7 @@ import { ShippingRuleEntity } from 'src/coupons/entity/shipping/shipping-rule.en
 import { FreeShippingRuleDto } from 'src/coupons/dto/freeshipping-rule.dto';
 import { DiscountCategory } from 'src/coupons/enum/discount-category.enum';
 import { RedemptionRulesEntity } from 'src/redemption/entity/redemption-rules.entity';
+import { NotificationEntity } from 'src/notification/entity/notification.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -34,6 +35,11 @@ export class CampaignsService {
             endDate:createDiscountCampaignDto.endDate,
             type:CampaignType.DISCOUNT
         });
+
+        //create notificationEntity instance and attach it to discountCampaign
+        const notification=new NotificationEntity();
+        Object.assign(notification,createDiscountCampaignDto.notification);
+        discountCampaign.notification=notification;
 
         //step-2- Create RedemptionRules
         const redemption=new RedemptionRulesEntity();

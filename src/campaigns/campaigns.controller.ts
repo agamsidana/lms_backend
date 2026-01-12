@@ -37,11 +37,13 @@ export class CampaignsController {
         return await this.campaignsService.deleteOneCampaign(id);
     }
 
+    @ApiBody({type:EvaluateDiscountDto})
     @Post('/evaluate')
     evaluateCampaign(@Body() evaluateDiscountDto:EvaluateDiscountDto){
         return this.campaignEvaluationService.evaluate(evaluateDiscountDto);
     }
 
+    @ApiBody({type:EvaluateInputDto})
     @Post('/evaluate-all')
     evaluateAllCampaigns(@Body() evaluateInputDto:EvaluateInputDto){
         return this.campaignEvaluationService.evaluateAll(evaluateInputDto);
