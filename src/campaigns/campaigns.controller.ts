@@ -19,7 +19,7 @@ export class CampaignsController {
     }
 
     @Get()
-    @UseGuards(AuthGaurd)
+    // @UseGuards(AuthGaurd)
     async findCampaigns(){
         return await this.campaignsService.findCampaigns()
     }
@@ -31,7 +31,7 @@ export class CampaignsController {
     }
 
     // getting internal server error due to foreign key contraint(to be fixed)
-    @UseGuards(AuthGaurd)
+    //@UseGuards(AuthGaurd)
     @Delete(':id')
     async deleteOneCampaign(@Param('id',ParseIntPipe) id:number){
         return await this.campaignsService.deleteOneCampaign(id);

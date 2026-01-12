@@ -14,6 +14,8 @@ import { WholeCartEntity } from './coupons/entity/order/whole-cart.entity';
 import { CartTotalCustomEntity } from './coupons/entity/order/cart-total-custom.entity';
 import { BulkPurchaseEntity } from './coupons/entity/order/bulk-purchase.entity';
 import { ShippingRuleEntity } from './coupons/entity/shipping/shipping-rule.entity';
+import { RedemptionModule } from './redemption/redemption.module';
+import { RedemptionRulesEntity } from './redemption/entity/redemption-rules.entity';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -22,9 +24,9 @@ import { ShippingRuleEntity } from './coupons/entity/shipping/shipping-rule.enti
     host:'localhost',
     username:'root',
     password:'agam@1234',
-    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity],
+    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity],
     synchronize:false,
-  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule,],
+  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule,],
   controllers: [ServiceController],
   providers: [],
 })

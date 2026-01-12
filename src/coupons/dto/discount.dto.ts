@@ -7,11 +7,11 @@ import { RuleDto } from "./rule.dto";
 
 export class DiscountDto{
 
-    @ApiProperty()
+    @ApiProperty({enum:DiscountCategory,example:`${DiscountCategory.ORDER} | ${DiscountCategory.REWARD} | ${DiscountCategory.SHIPPING}`})
     @IsEnum(DiscountCategory)
     discountCategory:DiscountCategory;
 
-    @ApiProperty()
+    @ApiProperty({type:()=>RuleDto})
     @ValidateNested()
     @IsDefined()
     @Type(()=>RuleDto)

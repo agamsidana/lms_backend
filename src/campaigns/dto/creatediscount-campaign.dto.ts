@@ -1,8 +1,9 @@
-import { ApiProperty, ApiSchema } from "@nestjs/swagger";
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsDefined, IsISO8601, IsOptional, IsString, ValidateNested } from "class-validator";
 import { DiscountDto } from "src/coupons/dto/discount.dto";
 import { DiscountCategory } from "src/coupons/enum/discount-category.enum";
+import { RedemptionRulesDto } from "src/redemption/dto/redemption-rules.dto";
 
 @ApiSchema({name:'CreateDiscountCampaignRequest'})
 export class CreateDiscountCampaignDto{
@@ -11,10 +12,10 @@ export class CreateDiscountCampaignDto{
     @IsString()
     name:string;
 
-    @ApiProperty({example:'any'})
+    @ApiPropertyOptional({example:'optional'})
     @IsString()
     @IsOptional()
-    description:string;
+    description?:string;
 
     @ApiProperty({example:'2026-01-01T00:00:00Z'})
     @IsISO8601()
@@ -24,9 +25,15 @@ export class CreateDiscountCampaignDto{
     @IsISO8601()
     endDate:string;
 
-    @ApiProperty({type:DiscountDto,example:{type:'percent',DiscountCategory:'Order discount'}})
+    @ApiProperty({type:()=>DiscountDto})
     @IsDefined()
     @ValidateNested()
     @Type(()=>DiscountDto)
     discountDetails:DiscountDto;
+
+    @ApiProperty({type:()=>RedemptionRulesDto})
+    @IsDefined()
+    @ValidateNested()
+    @Type(()=>RedemptionRulesDto)
+    redemptionRules:RedemptionRulesDto;
 }

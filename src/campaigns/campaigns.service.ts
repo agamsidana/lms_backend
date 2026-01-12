@@ -17,6 +17,7 @@ import { BulkPurchaseRuleDto } from 'src/coupons/dto/bulk-purchase-rule.dto';
 import { ShippingRuleEntity } from 'src/coupons/entity/shipping/shipping-rule.entity';
 import { FreeShippingRuleDto } from 'src/coupons/dto/freeshipping-rule.dto';
 import { DiscountCategory } from 'src/coupons/enum/discount-category.enum';
+import { RedemptionRulesEntity } from 'src/redemption/entity/redemption-rules.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -34,13 +35,17 @@ export class CampaignsService {
             type:CampaignType.DISCOUNT
         });
 
+        //step-2- Create RedemptionRules
+        const redemption=new RedemptionRulesEntity();
+        Object.assign(redemption,createDiscountCampaignDto.redemptionRules);
 
-        // Step-2- Create Discount Coupon
-        // discount defines:1) category-order/shipping
+        // Step-3- Create Discount Coupon
+        // discount defines:1) category-order/shipping 2) redemption rules for discountCampaign
         const discount=new DiscountCouponEntity()
         discount.discountCategory=createDiscountCampaignDto.discountDetails.discountCategory;
+        discount.redemption=redemption;
 
-        //Step-3- Extract Rule Dto
+        //Step-4- Extract Rule Dto
         // Rule Dto decides which rule applies
         const ruleDto=createDiscountCampaignDto.discountDetails.rule;
         //Rule category must match discount category
@@ -48,7 +53,7 @@ export class CampaignsService {
             throw new BadRequestException('Discount category and rule Category must match');
         }
 
-        //Step-4 Order-based Rules
+        //Step-5 Order-based Rules
         //orderRule exists Only for Order Category
         const orderRule=new OrderRuleEntity();
         orderRule.ruleType=ruleDto.ruleType;

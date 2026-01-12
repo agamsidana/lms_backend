@@ -4,6 +4,7 @@ import { CampaignEntity } from "src/campaigns/entity/campaign.entity";
 import { DiscountCategory } from "../enum/discount-category.enum";
 import { OrderRuleEntity } from "./order/order-rule.entity";
 import { ShippingRuleEntity } from "./shipping/shipping-rule.entity";
+import { RedemptionRulesEntity } from "src/redemption/entity/redemption-rules.entity";
 
 @Entity({name:'discount'})
 export class DiscountCouponEntity{
@@ -19,6 +20,10 @@ export class DiscountCouponEntity{
 
     @OneToOne(()=>ShippingRuleEntity,(shipping)=>shipping.discountCoupon,{cascade:['insert','remove']})
     shippingRule:ShippingRuleEntity;
+
+    @OneToOne(()=>RedemptionRulesEntity,(redemption)=>redemption.discount,{cascade:['insert','remove']})
+    @JoinColumn()
+    redemption:RedemptionRulesEntity;
 
     @OneToOne(()=>CampaignEntity,(campaign)=> campaign.discount)
     @JoinColumn()

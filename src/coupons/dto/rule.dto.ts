@@ -5,11 +5,11 @@ import { ApiProperty } from "@nestjs/swagger";
 
 export class RuleDto{
 
-    @ApiProperty()
+    @ApiProperty({enum:DiscountCategory,example:`${DiscountCategory.ORDER} | ${DiscountCategory.REWARD} | ${DiscountCategory.SHIPPING}`})
     @IsEnum(DiscountCategory)
     category:DiscountCategory;
 
-    @ApiProperty()
+    @ApiProperty({enum:RuleType,example:`${RuleType.WHOLE_CART} | ${RuleType.CART_CUSTOM} | ${RuleType.BULK} | ${RuleType.FREE_SHIPPING}`})
     @IsEnum(RuleType)
     ruleType:RuleType;
 
