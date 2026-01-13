@@ -18,6 +18,8 @@ import { RedemptionModule } from './redemption/redemption.module';
 import { RedemptionRulesEntity } from './redemption/entity/redemption-rules.entity';
 import { NotificationModule } from './notification/notification.module';
 import { NotificationEntity } from './notification/entity/notification.entity';
+import { LoyaltyModule } from './loyalty/loyalty.module';
+import { LoyalityEntity } from './loyalty/entity/loyalty.entity';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -26,9 +28,9 @@ import { NotificationEntity } from './notification/entity/notification.entity';
     host:'localhost',
     username:'root',
     password:'agam@1234',
-    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity],
+    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity],
     synchronize:false,
-  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule,],
+  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule,],
   controllers: [ServiceController],
   providers: [],
 })
