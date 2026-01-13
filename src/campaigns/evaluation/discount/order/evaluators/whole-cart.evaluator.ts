@@ -14,7 +14,6 @@ export function evaluateWholeCart(wholeCartEntity:WholeCartEntity,evaluateInputD
     // if percent present it means type is percent 
     else if(wholeCartEntity.percent){
         const perDiscount=(evaluateInputDto.cartTotal)*wholeCartEntity.percent/100;
-        console.log(perDiscount);
         discountAmount=Math.min(perDiscount,wholeCartEntity.upto);
     }
 

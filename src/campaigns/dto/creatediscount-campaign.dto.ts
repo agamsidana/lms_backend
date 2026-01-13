@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional, ApiSchema } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import { IsDefined, IsISO8601, IsOptional, IsString, ValidateNested } from "class-validator";
 import { DiscountDto } from "src/coupons/dto/discount.dto";
 import { DiscountCategory } from "src/coupons/enum/discount-category.enum";
@@ -19,6 +19,7 @@ export class CreateDiscountCampaignDto{
     description?:string;
 
     @ApiProperty({example:'2026-01-01T00:00:00Z'})
+    @Transform(({value})=>new Date(value).toISOString())
     @IsISO8601()
     startDate:string;
 

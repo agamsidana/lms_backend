@@ -1,7 +1,7 @@
 import { Controller,Body, Post,UseGuards, Get, Delete, Param, ParseIntPipe } from '@nestjs/common';
 import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
-import { ApiBody} from '@nestjs/swagger';
+import { ApiBody, ApiOperation} from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
@@ -13,6 +13,7 @@ export class CampaignsController {
     constructor(private campaignsService:CampaignsService,private campaignEvaluationService:CampaingEvaluationService){}
 
     @ApiBody({type:CreateDiscountCampaignDto})
+    @ApiOperation({summary:'create discount coupon campaign'})
     // @UseGuards(AuthGaurd)
     @Post('/discount')
     async createDiscountCampaign(@Body() createDiscountCampaignDto:CreateDiscountCampaignDto){
@@ -20,17 +21,20 @@ export class CampaignsController {
     }
 
     @ApiBody({type:CreateLoyaltyCampaignDto})
+    @ApiOperation({summary:'create loyalty coupon campaign'})
     @Post('/loyalty')
     async createLoyaltyCampaign(@Body() createLoyaltyCampaignDto:CreateLoyaltyCampaignDto){
         return await this.campaignsService.createLoyaltyCampaign(createLoyaltyCampaignDto);
     }
 
+    @ApiOperation({summary:'Get all Campaigns'})
     @Get()
     // @UseGuards(AuthGaurd)
     async findCampaigns(){
         return await this.campaignsService.findCampaigns()
     }
 
+    @ApiOperation({summary:'Get a particular Campaign'})
     @Get(':id')
     @UseGuards(AuthGaurd)
     async findOneCampaign(@Param('id',ParseIntPipe) id:number){
