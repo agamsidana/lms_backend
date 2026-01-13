@@ -14,6 +14,9 @@ async function bootstrap() {
         'http://localhost:3000',
         'http://localhost:5173',
         'http://192.168.29.95:5173',
+        'http://192.168.29.98:5173',
+        'http://192.168.29.170:3000',
+        'http://192.168.29.170:5173'
       ];
 
       if (allowed.includes(origin)) {

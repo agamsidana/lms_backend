@@ -19,6 +19,8 @@ import { FreeShippingRuleDto } from 'src/coupons/dto/freeshipping-rule.dto';
 import { DiscountCategory } from 'src/coupons/enum/discount-category.enum';
 import { RedemptionRulesEntity } from 'src/redemption/entity/redemption-rules.entity';
 import { NotificationEntity } from 'src/notification/entity/notification.entity';
+import { CreateLoyaltyCampaignDto } from './dto/createLoyalty-campaign.dto';
+import { LoyalityEntity } from 'src/loyalty/entity/loyalty.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -124,6 +126,33 @@ export class CampaignsService {
        discountCampaign.discount=discount;
        //Cascade saves:Campaign->Discount->Rule->Concrete Rule
        return await this.campaignEntityRepository.save(discountCampaign);
+    }
+    
+    async createLoyaltyCampaign(createLoyaltyCampaignDto:CreateLoyaltyCampaignDto){
+
+        // Step-1-Create Campaign(top-level-Container)
+        const loyaltyCampaign=this.campaignEntityRepository.create({
+            name:createLoyaltyCampaignDto.name,
+            description:createLoyaltyCampaignDto.description,
+            startDate:createLoyaltyCampaignDto.startDate,
+            endDate:createLoyaltyCampaignDto.endDate,
+            type:CampaignType.LOYALITY
+        });
+
+        //create notificationEntity instance and attach it to loyaltyCampaign
+        const notification=new NotificationEntity();
+        Object.assign(notification,createLoyaltyCampaignDto.notification);
+        loyaltyCampaign.notification=notification;
+
+        // Step-2- Create Loyality and assign it to campaignEntity
+        const loyalty=new LoyalityEntity();
+        Object.assign(loyalty,createLoyaltyCampaignDto.loyaltyDetails);
+        //Campaign->Loyalty
+        loyaltyCampaign.loyalty=loyalty;
+
+        // Step-3 Cascade saves:Campaign->Loyalty
+        return await this.campaignEntityRepository.save(loyaltyCampaign);
+
     }
     
     async findCampaigns(){

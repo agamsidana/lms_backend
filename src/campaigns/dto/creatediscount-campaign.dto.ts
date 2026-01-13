@@ -25,7 +25,7 @@ export class CreateDiscountCampaignDto{
     @ApiProperty({example:'2026-02-28T23:59:59Z'})
     @IsISO8601()
     endDate:string;
-
+    
     @ApiProperty({type:()=>DiscountDto})
     @IsDefined()
     @ValidateNested()

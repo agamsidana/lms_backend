@@ -6,6 +6,7 @@ import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
 import { EvaluateInputDto } from './evaluation/dto/evaluate-input.dto';
+import { CreateLoyaltyCampaignDto } from './dto/createLoyalty-campaign.dto';
 
 @Controller('campaigns')
 export class CampaignsController {
@@ -16,6 +17,12 @@ export class CampaignsController {
     @Post('/discount')
     async createDiscountCampaign(@Body() createDiscountCampaignDto:CreateDiscountCampaignDto){
        return await this.campaignsService.createDiscountCampaign(createDiscountCampaignDto);
+    }
+
+    @ApiBody({type:CreateLoyaltyCampaignDto})
+    @Post('/loyalty')
+    async createLoyaltyCampaign(@Body() createLoyaltyCampaignDto:CreateLoyaltyCampaignDto){
+        return await this.campaignsService.createLoyaltyCampaign(createLoyaltyCampaignDto);
     }
 
     @Get()
