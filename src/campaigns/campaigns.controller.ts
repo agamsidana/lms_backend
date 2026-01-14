@@ -43,20 +43,23 @@ export class CampaignsController {
 
     // getting internal server error due to foreign key contraint(to be fixed)
     //@UseGuards(AuthGaurd)
+    @ApiOperation({summary:'Delete a particular Campaign'})
     @Delete(':id')
     async deleteOneCampaign(@Param('id',ParseIntPipe) id:number){
         return await this.campaignsService.deleteOneCampaign(id);
     }
 
     @ApiBody({type:EvaluateDiscountDto})
-    @Post('/evaluate')
+    @ApiOperation({summary:'Evaluate Discount based on particular discount Campaign and cartTotal'})
+    @Post('/evaluate-discount')
     evaluateCampaign(@Body() evaluateDiscountDto:EvaluateDiscountDto){
-        return this.campaignEvaluationService.evaluate(evaluateDiscountDto);
+        return this.campaignEvaluationService.evaluateDiscount(evaluateDiscountDto);
     }
 
     @ApiBody({type:EvaluateInputDto})
-    @Post('/evaluate-all')
+    @ApiOperation({summary:'Evaluate Best discount from all Discount Campaigns'})
+    @Post('/discount/evaluate-best')
     evaluateAllCampaigns(@Body() evaluateInputDto:EvaluateInputDto){
-        return this.campaignEvaluationService.evaluateAll(evaluateInputDto);
+        return this.campaignEvaluationService.evaluateAllDiscount(evaluateInputDto);
     }
 }

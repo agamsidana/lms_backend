@@ -11,6 +11,7 @@ export class AuthController {
     constructor(private authService:AuthService){}
 
    @ApiBody({type:LoginAdminDto})
+   @ApiOperation({summary:'Admin Login'})
    @Post('/login')
    async login(@Body() loginAdminDto:LoginAdminDto){
         const adminUser=await this.authService.validateAdmin(loginAdminDto.email,loginAdminDto.password);
@@ -18,6 +19,7 @@ export class AuthController {
     }
 
     @ApiBody({type:ChangePasswordDto})
+    @ApiOperation({summary:'Change Admin Password'})
     @Post('/change-password')
     @UseGuards(AuthGaurd)
     async changePassword(@Body() changePasswordDto:ChangePasswordDto,@Req() request:any){

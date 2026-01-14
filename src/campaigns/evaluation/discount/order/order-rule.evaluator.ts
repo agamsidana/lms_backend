@@ -14,13 +14,13 @@ export function evaluateOrderRule(orderRuleEntity:OrderRuleEntity,evaluateInputD
 
         case RuleType.WHOLE_CART:
             return evaluateWholeCart(orderRuleEntity.wholeCart,evaluateInputDto);
-            break;
+
         case RuleType.BULK:
             return evaluateBulkPurchase(orderRuleEntity.bulkPurchase,evaluateInputDto);
-            break;
+
         case RuleType.CART_CUSTOM:
             return customCartTotal(orderRuleEntity.cartTotalCustom,evaluateInputDto);
-            break;
+
         default:
             return {eligible:false,discountAmount:0,freeShipping:false}    
             

@@ -16,12 +16,10 @@ export class DiscountEvaluationService{
         switch(discountCategory){
             case DiscountCategory.ORDER:
                 return  evaluateOrderRule(discountEntity.orderRule,evaluateInputDto);
-                break;
                 
             case DiscountCategory.SHIPPING:
                 return evaluateShippingRule(discountEntity.shippingRule,evaluateInputDto);
-                break;
-                
+                   
             default:
                 return {eligible:false,discountAmount:0,freeShipping:false}
         }

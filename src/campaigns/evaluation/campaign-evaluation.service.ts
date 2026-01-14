@@ -42,10 +42,10 @@ export class CampaingEvaluationService{
 
     }
 
-    async evaluate(evaluateDiscountDto:EvaluateDiscountDto){
+    async evaluateDiscount(evaluateDiscountDto:EvaluateDiscountDto){
         //find campaign that matches input campaignId
         const campaign=await this.campaignRepo.findOne({
-            where:{id:evaluateDiscountDto.campaignId},
+            where:{id:evaluateDiscountDto.campaignId,type:CampaignType.DISCOUNT},
             relations:{
                 discount:{
                     orderRule:{
@@ -59,16 +59,16 @@ export class CampaingEvaluationService{
         });
 
         //if campaign not present means no discount at all
-        if(!campaign) return{eligible:false,discountAmount:0,freeShipping:false,reason:'Campaign Not Found'};
+        if(!campaign) return{eligible:false,discountAmount:0,freeShipping:false,reason:'Discount Campaign Not Found'};
 
         return this.evaluateCampaign(campaign,evaluateDiscountDto);
     }
 
-    async evaluateAll(evaluateInputDto:EvaluateInputDto){
+    async evaluateAllDiscount(evaluateInputDto:EvaluateInputDto){
 
         //Find All Active Campaigns
         const activeCampaigns=await this.campaignRepo.find({
-            where:{isActive:true},
+            where:{isActive:true,type:CampaignType.DISCOUNT},
             relations:{
                 discount:{
                     orderRule:{
