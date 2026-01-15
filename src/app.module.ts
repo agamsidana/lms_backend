@@ -20,6 +20,18 @@ import { NotificationModule } from './notification/notification.module';
 import { NotificationEntity } from './notification/entity/notification.entity';
 import { LoyaltyModule } from './loyalty/loyalty.module';
 import { LoyalityEntity } from './loyalty/entity/loyalty.entity';
+import { SegmentModule } from './segment/segment.module';
+import { SegmentEntity } from './segment/entity/segment.entity';
+import { UserSegmentEntity } from './segment/entity/user-segment.entity';
+import { ProductSegmentEntity } from './segment/entity/product-segment.entity';
+import { DiscountCriteriaEntity } from './segment/entity/discount-criteria.entity';
+import { EngagementCriteriaEntity } from './segment/entity/engagement-criteria.entity';
+import { MemberCriteriaEntity } from './segment/entity/member-criteria.entity';
+import { PriceBasedCriteriaEntity } from './segment/entity/price-based-criteria.entity';
+import { ProductInteractionCriteriaEntity } from './segment/entity/product-interaction-criteria.entity';
+import { PurchaseFrequencyCriteriaEntity } from './segment/entity/purchase-frequency-criteria.entity';
+import { StockLevelCriteriaEntity } from './segment/entity/stock-level-criteria.entity';
+import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria.entity';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -28,9 +40,9 @@ import { LoyalityEntity } from './loyalty/entity/loyalty.entity';
     host:'localhost',
     username:'root',
     password:'agam@1234',
-    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity],
+    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity,SegmentEntity,UserSegmentEntity,ProductSegmentEntity,DiscountCriteriaEntity,EngagementCriteriaEntity,MemberCriteriaEntity,PriceBasedCriteriaEntity,ProductInteractionCriteriaEntity,PurchaseFrequencyCriteriaEntity,StockLevelCriteriaEntity,TransactionCriteriaEntity],
     synchronize:false,
-  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule,],
+  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule,],
   controllers: [ServiceController],
   providers: [],
 })

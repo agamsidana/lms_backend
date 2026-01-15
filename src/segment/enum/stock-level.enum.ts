@@ -1,0 +1,5 @@
+export enum stockLevel{
+    LOWSTOCK="LOW STOCK",
+    OUTOFSTOCK="OUT OF STOCK",
+    OVERSTOCKED="OVERSTOCKED"
+}

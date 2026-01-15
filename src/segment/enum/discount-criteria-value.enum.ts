@@ -1,0 +1,4 @@
+export enum DiscountCriteriaValueType{
+    ORDER_BASED_DISCOUNT="ORDER BASED DISCOUNT",
+    FREE_SHIPPING="FREE SHIPPING"
+}
