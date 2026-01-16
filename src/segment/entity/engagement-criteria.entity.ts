@@ -23,7 +23,7 @@ export class EngagementCriteriaEntity{
     @Column()
     value:number;
 
-    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.engagementCriteria)
+    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.engagementCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     userSegment:UserSegmentEntity;
 }

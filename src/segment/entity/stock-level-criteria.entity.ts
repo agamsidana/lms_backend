@@ -18,7 +18,7 @@ export class StockLevelCriteriaEntity{
     @Column()
     timePeriod:number;
 
-    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.stockLevelCriteria)
+    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.stockLevelCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     productSegment:ProductSegmentEntity;
 

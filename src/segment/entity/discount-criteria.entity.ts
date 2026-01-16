@@ -24,7 +24,7 @@ export class DiscountCriteriaEntity{
     @Column({type:'enum',enum:DiscountCriteriaValueType})
     value:DiscountCriteriaValueType;
 
-    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.discountCriteria)
+    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.discountCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     userSegment:UserSegmentEntity;
 }

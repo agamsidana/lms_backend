@@ -13,7 +13,7 @@ export class PriceBasedCriteriaEntity{
     @Column()
     maxPrice:number;
 
-    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.priceBasedCriteria)
+    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.priceBasedCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     productSegment:ProductSegmentEntity;
 }

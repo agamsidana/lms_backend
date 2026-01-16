@@ -41,7 +41,7 @@ import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria
     username:'root',
     password:'agam@1234',
     entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity,SegmentEntity,UserSegmentEntity,ProductSegmentEntity,DiscountCriteriaEntity,EngagementCriteriaEntity,MemberCriteriaEntity,PriceBasedCriteriaEntity,ProductInteractionCriteriaEntity,PurchaseFrequencyCriteriaEntity,StockLevelCriteriaEntity,TransactionCriteriaEntity],
-    synchronize:false,
+    synchronize:true,
   }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule,],
   controllers: [ServiceController],
   providers: [],

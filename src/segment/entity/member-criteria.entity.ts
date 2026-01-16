@@ -31,7 +31,7 @@ export class MemberCriteriaEntity{
     @Column({nullable:true})
     value:string;
 
-    @OneToOne(()=>UserSegmentEntity,(userSegement)=>userSegement.memberCriteria)
+    @OneToOne(()=>UserSegmentEntity,(userSegement)=>userSegement.memberCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     userSegment:UserSegmentEntity
 }

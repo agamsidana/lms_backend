@@ -23,7 +23,7 @@ export class UserSegmentEntity{
     @OneToOne(()=>TransactionCriteriaEntity,(transactionCriteria)=>transactionCriteria.userSegment,{cascade:['insert','remove']})
     transactionCriteria:TransactionCriteriaEntity;
 
-    @OneToOne(()=>SegmentEntity,(segment)=>segment.userSegment,)
+    @OneToOne(()=>SegmentEntity,(segment)=>segment.userSegment,{onDelete:'CASCADE'})
     @JoinColumn()
     segment:SegmentEntity;
     

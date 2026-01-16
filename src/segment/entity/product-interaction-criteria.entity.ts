@@ -15,7 +15,7 @@ export class ProductInteractionCriteriaEntity{
     @Column()
     timePeriod:number;
 
-    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.productInteractionCriteria)
+    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.productInteractionCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     productSegment:ProductSegmentEntity;
 }

@@ -17,7 +17,7 @@ export class PurchaseFrequencyCriteriaEntity{
     @Column()
     timeValue:number;
 
-    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.purchaseFrequencyCriteria)
+    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.purchaseFrequencyCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     productSegment:ProductSegmentEntity;
 }

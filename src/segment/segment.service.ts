@@ -139,30 +139,7 @@ export class SegmentService {
    }
 
    async deleteOneSegment(id:number){
-    const segment=await this.segmentRepo.findOne({
-        where:{id},
-        relations:{
-            userSegment:{
-                memberCriteria:true,
-                discountCriteria:true,
-                engagementCriteria:true,
-                transactionCriteria:true
-            },
-            productSegment:{
-                priceBasedCriteria:true,
-                productInteractionCriteria:true,
-                purchaseFrequencyCriteria:true,
-                stockLevelCriteria:true
-            }
-        }
-    });
-    
-    if(!segment){
-        throw new NotFoundException('segment not found');
-    }
-
-    return await this.segmentRepo.remove(segment);
-
+    return await this.segmentRepo.delete(id);
    }
    
 }

@@ -28,7 +28,7 @@ export class TransactionCriteriaEntity{
     @Column({nullable:true})
     value:number;
 
-    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.transactionCriteria)
+    @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.transactionCriteria,{onDelete:'CASCADE'})
     @JoinColumn()
     userSegment:UserSegmentEntity;
 

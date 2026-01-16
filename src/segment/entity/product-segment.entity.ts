@@ -24,7 +24,7 @@ export class ProductSegmentEntity{
     @OneToOne(()=>ProductInteractionCriteriaEntity,(productInteractionCriteria)=>productInteractionCriteria.productSegment,{cascade:['insert','remove']})
     productInteractionCriteria:ProductInteractionCriteriaEntity;
 
-    @OneToOne(()=>SegmentEntity,(segment)=>segment.productSegment)
+    @OneToOne(()=>SegmentEntity,(segment)=>segment.productSegment,{onDelete:'CASCADE'})
     @JoinColumn()
     segment:SegmentEntity;
     
