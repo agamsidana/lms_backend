@@ -155,8 +155,11 @@ export class CampaignsService {
 
     }
     
-    async findCampaigns(){
-        return await this.campaignEntityRepository.find();
+    async findCampaigns(page:number,limit:number){
+        return await this.campaignEntityRepository.find({
+            skip:(page-1)*limit,
+            take:limit,
+        });
     }
 
     async findOneCampaign(id:number){

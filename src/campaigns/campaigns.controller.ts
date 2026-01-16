@@ -1,7 +1,7 @@
-import { Controller,Body, Post,UseGuards, Get, Delete, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller,Body, Post,UseGuards, Get, Delete, Param, ParseIntPipe, Query, DefaultValuePipe } from '@nestjs/common';
 import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
-import { ApiBody, ApiOperation} from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiQuery} from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
@@ -27,11 +27,13 @@ export class CampaignsController {
         return await this.campaignsService.createLoyaltyCampaign(createLoyaltyCampaignDto);
     }
 
+    @ApiQuery({ name: 'page', required: false,})
+    @ApiQuery({ name: 'limit', required: false })
     @ApiOperation({summary:'Get all Campaigns'})
     @Get()
     // @UseGuards(AuthGaurd)
-    async findCampaigns(){
-        return await this.campaignsService.findCampaigns()
+    async findCampaigns(@Query('page',new DefaultValuePipe(1),ParseIntPipe) page:number,@Query('limit',new DefaultValuePipe(10),ParseIntPipe) limit:number){
+        return await this.campaignsService.findCampaigns(page,limit)
     }
 
     @ApiOperation({summary:'Get a particular Campaign'})
