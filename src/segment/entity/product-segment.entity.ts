@@ -1,5 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { ProductSegmentCriteria } from "../enum/product-segment-criteria.enum";
+import { Entity, JoinColumn,OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { SegmentEntity } from "./segment.entity";
 import { PriceBasedCriteriaEntity } from "./price-based-criteria.entity";
 import { PurchaseFrequencyCriteriaEntity } from "./purchase-frequency-criteria.entity";
@@ -12,9 +11,6 @@ export class ProductSegmentEntity{
 
     @PrimaryGeneratedColumn()
     id:number;
-
-    @Column({type:'enum',enum:ProductSegmentCriteria})
-    criteria:ProductSegmentCriteria;
 
     @OneToOne(()=>PriceBasedCriteriaEntity,(priceBasedCriteria)=>priceBasedCriteria.productSegment,{cascade:['insert','remove']})
     priceBasedCriteria:PriceBasedCriteriaEntity;

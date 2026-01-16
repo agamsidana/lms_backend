@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { FrequencyType } from "../enum/frequency-type.enum";
 import { ProductSegmentEntity } from "./product-segment.entity";
 
@@ -18,5 +18,6 @@ export class PurchaseFrequencyCriteriaEntity{
     timeValue:number;
 
     @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.purchaseFrequencyCriteria)
+    @JoinColumn()
     productSegment:ProductSegmentEntity;
 }

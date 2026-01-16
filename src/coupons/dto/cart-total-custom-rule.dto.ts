@@ -6,8 +6,6 @@ class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
 
     validate( _: any, args: ValidationArguments): boolean {
 
-        console.log('entered');
-
         const o=args.object as CartTotalCustomRuleDto;
 
         const valueType=o.valueType;

@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { EngagementCriteriaTriggerType } from "../enum/engagement-criteria-triggerType.enum";
 import { Operators } from "../enum/operators.emum";
 import { ComparisonOperators } from "../enum/comparison-operators.enum";
@@ -24,5 +24,6 @@ export class EngagementCriteriaEntity{
     value:number;
 
     @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.engagementCriteria)
+    @JoinColumn()
     userSegment:UserSegmentEntity;
 }

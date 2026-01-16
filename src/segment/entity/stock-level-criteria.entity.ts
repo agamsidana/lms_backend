@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { stockLevel } from "../enum/stock-level.enum";
 import { ProductSegmentEntity } from "./product-segment.entity";
 
@@ -19,6 +19,7 @@ export class StockLevelCriteriaEntity{
     timePeriod:number;
 
     @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.stockLevelCriteria)
+    @JoinColumn()
     productSegment:ProductSegmentEntity;
 
 }

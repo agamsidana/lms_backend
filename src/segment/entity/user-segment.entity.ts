@@ -1,5 +1,4 @@
-import { Column, Entity,JoinColumn,OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { UserSegmentCriteria } from "../enum/user-segment-criteria.enum";
+import {Entity,JoinColumn,OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { SegmentEntity } from "./segment.entity";
 import { MemberCriteriaEntity } from "./member-criteria.entity";
 import { EngagementCriteriaEntity } from "./engagement-criteria.entity";
@@ -11,9 +10,6 @@ export class UserSegmentEntity{
 
     @PrimaryGeneratedColumn()
     id:number;
-
-    @Column({type:'enum',enum:UserSegmentCriteria})
-    criteria:UserSegmentCriteria;
 
     @OneToOne(()=>MemberCriteriaEntity,(memeberCriteria)=>memeberCriteria.userSegment,{cascade:['insert','remove']})
     memberCriteria:MemberCriteriaEntity;

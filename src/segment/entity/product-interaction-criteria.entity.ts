@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { ProductInteractionPattern } from "../enum/product-interaction-pattern.enum";
 import { ProductSegmentEntity } from "./product-segment.entity";
 
@@ -16,5 +16,6 @@ export class ProductInteractionCriteriaEntity{
     timePeriod:number;
 
     @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.productInteractionCriteria)
+    @JoinColumn()
     productSegment:ProductSegmentEntity;
 }

@@ -21,7 +21,7 @@ export class DiscountCriteriaEntity{
     @Column({type:'enum',enum:ComparisonOperators})
     comparisonOperator:ComparisonOperators;
 
-    @Column()
+    @Column({type:'enum',enum:DiscountCriteriaValueType})
     value:DiscountCriteriaValueType;
 
     @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.discountCriteria)

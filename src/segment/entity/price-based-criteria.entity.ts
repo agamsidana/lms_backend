@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { ProductSegmentEntity } from "./product-segment.entity";
 
 @Entity()
@@ -14,5 +14,6 @@ export class PriceBasedCriteriaEntity{
     maxPrice:number;
 
     @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.priceBasedCriteria)
+    @JoinColumn()
     productSegment:ProductSegmentEntity;
 }
