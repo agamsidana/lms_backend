@@ -1,7 +1,7 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post } from '@nestjs/common';
+import { Body, Controller, DefaultValuePipe, Delete, Get, Param, ParseIntPipe, Post, Query } from '@nestjs/common';
 import { SegmentService } from './segment.service';
 import { CreateSegmentDto } from './dto/createSegment.dto';
-import { ApiBody, ApiOperation } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiQuery } from '@nestjs/swagger';
 
 @Controller('segment')
 export class SegmentController {
@@ -15,9 +15,11 @@ export class SegmentController {
     }
 
     @Get()
+    @ApiQuery({name:'page',required:false})
+    @ApiQuery({name:'limit',required:false})
     @ApiOperation({summary:'Get all Segments'})
-    async findSegments(){
-        return await this.segmentService.findSegments()
+    async findSegments(@Query('page',new DefaultValuePipe(1),ParseIntPipe) page:number,@Query('limit',new DefaultValuePipe(10),ParseIntPipe) limit:number){
+        return await this.segmentService.findSegments(page,limit)
     }
 
     @Get(':id')

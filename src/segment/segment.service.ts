@@ -130,8 +130,11 @@ export class SegmentService {
         return await this.segmentRepo.save(segment);
    }
 
-   async findSegments(){
-    return await this.segmentRepo.find();
+   async findSegments(page,limit){
+    return await this.segmentRepo.find({
+        skip:(page-1)*limit,
+        take:limit
+    });
    }
 
    async findOneSegment(id:number){
