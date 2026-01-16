@@ -41,7 +41,6 @@ export class CampaignsController {
         return await this.campaignsService.findOneCampaign(id);
     }
 
-    // getting internal server error due to foreign key contraint(to be fixed)
     //@UseGuards(AuthGaurd)
     @ApiOperation({summary:'Delete a particular Campaign'})
     @Delete(':id')

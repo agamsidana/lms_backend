@@ -25,7 +25,7 @@ export class DiscountCouponEntity{
     @JoinColumn()
     redemption:RedemptionRulesEntity;
 
-    @OneToOne(()=>CampaignEntity,(campaign)=> campaign.discount)
+    @OneToOne(()=>CampaignEntity,(campaign)=> campaign.discount,{onDelete:'CASCADE'})
     @JoinColumn()
     campaign:CampaignEntity;
 }

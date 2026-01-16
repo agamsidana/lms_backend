@@ -24,7 +24,7 @@ export class OrderRuleEntity{
     @OneToOne(()=>BulkPurchaseEntity,(bulkPurchase)=>bulkPurchase.orderRule,{cascade:['insert','remove']})
     bulkPurchase:BulkPurchaseEntity;
 
-    @OneToOne(()=>DiscountCouponEntity,(DiscountCoupon)=>DiscountCoupon.orderRule)
+    @OneToOne(()=>DiscountCouponEntity,(DiscountCoupon)=>DiscountCoupon.orderRule,{onDelete:'CASCADE'})
     @JoinColumn()
     discountCoupon:DiscountCouponEntity;
 }

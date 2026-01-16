@@ -14,7 +14,7 @@ export class ShippingRuleEntity{
     @Column()
     minOrderAmount:number;
 
-    @OneToOne(()=>DiscountCouponEntity,(discountCoupon)=>discountCoupon.shippingRule)
+    @OneToOne(()=>DiscountCouponEntity,(discountCoupon)=>discountCoupon.shippingRule,{onDelete:'CASCADE'})
     @JoinColumn()
     discountCoupon:DiscountCouponEntity;
 }

@@ -23,7 +23,7 @@ export class BulkPurchaseEntity{
     @Column({nullable:true})
     amount:number;
 
-    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.bulkPurchase)
+    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.bulkPurchase,{onDelete:'CASCADE'})
     @JoinColumn()
     orderRule:OrderRuleEntity;
 

@@ -20,7 +20,7 @@ export class WholeCartEntity{
     @Column({nullable:true})
     amount:number
 
-    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.wholeCart)
+    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.wholeCart,{onDelete:'CASCADE'})
     @JoinColumn()
     orderRule:OrderRuleEntity;
 }

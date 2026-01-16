@@ -28,7 +28,7 @@ export class CartTotalCustomEntity{
     @Column({nullable:true})
     maxPercent:number;
 
-    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.cartTotalCustom)
+    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.cartTotalCustom,{onDelete:'CASCADE'})
     @JoinColumn()
     orderRule:OrderRuleEntity;
 }

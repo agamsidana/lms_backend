@@ -19,6 +19,6 @@ export class LoyalityEntity{
     @Column()
     pointsEarned:number;
 
-    @OneToOne(()=>CampaignEntity,(campaign)=>campaign.loyalty)
+    @OneToOne(()=>CampaignEntity,(campaign)=>campaign.loyalty,{onDelete:'CASCADE'})
     campaign:CampaignEntity;
 }

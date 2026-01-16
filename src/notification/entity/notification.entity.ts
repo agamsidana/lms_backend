@@ -22,7 +22,7 @@ export class NotificationEntity{
     @Column({nullable:true})
     btnLink:string;
 
-    @OneToOne(()=>CampaignEntity,(campaign)=>campaign.notification)
+    @OneToOne(()=>CampaignEntity,(campaign)=>campaign.notification,{onDelete:'CASCADE'})
     @JoinColumn()
     campaign:CampaignEntity;
 }
