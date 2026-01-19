@@ -21,9 +21,7 @@ class wholeCartDiscountLogicValidator implements ValidatorConstraintInterface{
         const hasAmount=o.amount;
         const hasPercent=o.percent;
 
-        if(hasAmount && hasPercent) return false;
-
-        if(!hasAmount && !hasPercent) return false;
+        if((hasAmount && hasPercent) || (!hasAmount && !hasPercent)) return false;
 
         return true;
         
@@ -40,7 +38,6 @@ export class WholeCartRuleDto{
     @IsEnum(DiscountType)
     valueType:DiscountType;
 
-    @ValidateIf(o=> o.amount===undefined)
     @IsOptional()
     @Max(100)
     @IsNumber()
@@ -49,7 +46,6 @@ export class WholeCartRuleDto{
     @IsNumber()
     upto:number;
 
-    @ValidateIf(o=>o.percent===undefined)
     @IsNumber()
     @IsOptional()
     amount:number;

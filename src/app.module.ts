@@ -31,6 +31,7 @@ import { ProductInteractionCriteriaEntity } from './segment/entity/product-inter
 import { PurchaseFrequencyCriteriaEntity } from './segment/entity/purchase-frequency-criteria.entity';
 import { StockLevelCriteriaEntity } from './segment/entity/stock-level-criteria.entity';
 import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria.entity';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -41,7 +42,7 @@ import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria
     password:'agam@1234',
     entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity,SegmentEntity,UserSegmentEntity,ProductSegmentEntity,DiscountCriteriaEntity,EngagementCriteriaEntity,MemberCriteriaEntity,PriceBasedCriteriaEntity,ProductInteractionCriteriaEntity,PurchaseFrequencyCriteriaEntity,StockLevelCriteriaEntity,TransactionCriteriaEntity],
     synchronize:false,
-  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule,],
+  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule, MailModule,],
   controllers: [],
   providers: [],
 })

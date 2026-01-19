@@ -20,8 +20,7 @@ class bulkPurchaseDiscountLogicValidator implements ValidatorConstraintInterface
         const hasPercent=o.percent;
         const hasAmount=o.amount;
 
-        if(!hasPercent && !hasAmount) return false;
-        if(hasPercent && hasAmount) return false;
+        if((!hasPercent && !hasAmount) || (hasPercent && hasAmount)) return false;
 
         return true;
     }
@@ -42,12 +41,10 @@ export class BulkPurchaseRuleDto{
     @IsNumber()
     noOfItems:number;
 
-    @ValidateIf(o=>o.amount===undefined)
     @IsNumber()
     @IsOptional()
     percent:number;
 
-    @ValidateIf(o=>o.percent===undefined)
     @IsNumber()
     @IsOptional()
     amount:number;

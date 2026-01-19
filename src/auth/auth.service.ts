@@ -3,6 +3,7 @@ import { AdminUsersService } from 'src/admin-users/admin-users.service';
 import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcrypt';
 import { randomBytes} from 'crypto';
+import { MailService } from 'src/mail/mail.service';
 
 
 @Injectable()
@@ -48,8 +49,13 @@ export class AuthService {
         if(!adminUser) return;
 
         const token=randomBytes(32).toString('hex');
-        const hashedToken=bcrypt.hash(token,10);
+        const hashedToken=await bcrypt.hash(token,10);
+        const expiresAt=new Date();
+        expiresAt.setMinutes(expiresAt.getMinutes()+15);
 
-        await this.adminUserService.setResetPasswordToken(adminUser.id,hashedToken,new Date(Date.now()*15*60*1000))
+
+        await this.adminUserService.setResetPasswordToken(adminUser.id,hashedToken,expiresAt);
+
+        return { message: "If the email exists, a reset link has been sent"}
     }
 }

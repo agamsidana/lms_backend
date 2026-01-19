@@ -25,11 +25,9 @@ class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
 
         if(!hasMinAmount && !hasMaxAmount && !hasMaxPercent && !hasMinPercent) return false;
 
-        if(hasMinAmount && !hasMaxAmount) return false;
-        if(hasMaxAmount && !hasMinAmount) return false;
+        if((hasMinAmount && !hasMaxAmount) || (hasMaxAmount && !hasMinAmount)) return false;
 
-        if(hasMinPercent && !hasMaxPercent) return false;
-        if(hasMaxPercent && !hasMinPercent) return false;
+        if((hasMinPercent && !hasMaxPercent) || (hasMaxPercent && !hasMinPercent)) return false;
         
         if(hasMinAmount && (hasMinPercent || hasMaxPercent)) return false;
         if(hasMaxAmount && (hasMinPercent || hasMaxPercent)) return false;
@@ -61,22 +59,18 @@ export class CartTotalCustomRuleDto{
     @IsNumber()
     orderValue:number;
 
-    @ValidateIf(o=>o.minPercent===undefined && o.maxPercent===undefined)
     @IsOptional()
     @IsNumber()
     minAmount:number;
 
-    @ValidateIf(o=>o.minPercent===undefined && o.maxPercent===undefined)
     @IsOptional()
     @IsNumber()
     maxAmount:number;
 
-    @ValidateIf(o=>o.minAmount===undefined && o.maxAmount===undefined)
     @IsOptional()
     @IsNumber()
     minPercent:number;
 
-    @ValidateIf(o=>o.minAmount===undefined && o.maxAmount===undefined)
     @IsOptional()
     @IsNumber()
     maxPercent:number;
