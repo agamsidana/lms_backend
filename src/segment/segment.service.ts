@@ -142,7 +142,9 @@ export class SegmentService {
    }
 
    async deleteOneSegment(id:number){
-    return await this.segmentRepo.delete(id);
+    const segment=await this.segmentRepo.findOneBy({id});
+    if(!segment) throw new BadRequestException('segment not found');
+    return await this.segmentRepo.remove(segment);
    }
    
 }

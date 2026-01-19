@@ -6,7 +6,6 @@ import { AdminUserEntity } from './admin-users/entity/admin-user.entity';
 import { AdminSeedService } from './admin-users/admin-seed.service';
 import { CampaignsModule } from './campaigns/campaigns.module';
 import { CouponsModule } from './coupons/coupons.module';
-import { ServiceController } from './service/service.controller';
 import { CampaignEntity } from './campaigns/entity/campaign.entity';
 import { DiscountCouponEntity } from './coupons/entity/discount-coupon.entity';
 import { OrderRuleEntity } from './coupons/entity/order/order-rule.entity';
@@ -43,7 +42,7 @@ import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria
     entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity,SegmentEntity,UserSegmentEntity,ProductSegmentEntity,DiscountCriteriaEntity,EngagementCriteriaEntity,MemberCriteriaEntity,PriceBasedCriteriaEntity,ProductInteractionCriteriaEntity,PurchaseFrequencyCriteriaEntity,StockLevelCriteriaEntity,TransactionCriteriaEntity],
     synchronize:false,
   }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule,],
-  controllers: [ServiceController],
+  controllers: [],
   providers: [],
 })
 export class AppModule implements OnModuleInit {

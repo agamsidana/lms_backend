@@ -19,7 +19,7 @@ export class SegmentEntity{
     type:SegmentType;
 
     @CreateDateColumn()
-    createdAt:Date
+    createdAt:Date;
 
     @OneToOne(()=>UserSegmentEntity,(userSegment)=>userSegment.segment,{cascade:['insert','remove']})
     userSegment:UserSegmentEntity;
