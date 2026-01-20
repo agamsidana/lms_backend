@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
 import { PointAccumulationEnum } from "../enum/point-accumulation.enum";
 import { CampaignEntity } from "src/campaigns/entity/campaign.entity";
 
@@ -20,5 +20,6 @@ export class LoyalityEntity{
     pointsEarned:number;
 
     @OneToOne(()=>CampaignEntity,(campaign)=>campaign.loyalty,{onDelete:'CASCADE'})
+    @JoinColumn()
     campaign:CampaignEntity;
 }

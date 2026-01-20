@@ -1,6 +1,5 @@
-import { IsEnum, IsNumber, IsOptional, ValidationArguments } from "class-validator";
+import { IsEnum, IsNumber, IsOptional, ValidationArguments, Validate,ValidatorConstraint,ValidatorConstraintInterface  } from "class-validator";
 import { PointAccumulationEnum } from "../enum/point-accumulation.enum";
-import { Validate,ValidatorConstraint,ValidatorConstraintInterface } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";
 
 @ValidatorConstraint({name:'LoyaltyValidator',async:false})

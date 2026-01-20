@@ -27,6 +27,7 @@ export class AuthController {
         return await this.authService.changePassword(changePasswordDto.oldPassword,changePasswordDto.newPassword,request.user.sub);
     }
 
+    @ApiBody({type:ForgotPasswordDto})
     @Post('forgot-password')
     async forgotPassword(@Body() forgotPasswordDto:ForgotPasswordDto){
        return await this.authService.forgotPassword(forgotPasswordDto.email);

@@ -1,4 +1,4 @@
-import { IsEnum, IsNumber,IsOptional,Max,Validate,ValidateIf, ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments} from "class-validator";
+import { IsEnum, IsNumber,IsOptional,Max,Validate,ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments} from "class-validator";
 import { DiscountType } from "../enum/discount-type.enum";
 
 @ValidatorConstraint({name:'wholeCartDiscountLogin',async:false})

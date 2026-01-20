@@ -1,5 +1,4 @@
-import { IsEnum, ValidateNested } from "class-validator";
-import { UserSegmentCriteria } from "../enum/user-segment-criteria.enum";
+import {ValidateNested } from "class-validator";
 import { MemberCriteriaDto } from "./memberCriteria.dto";
 import { Type } from "class-transformer";
 import { EngagementCriteriaDto } from "./engagementCriteria.dto";

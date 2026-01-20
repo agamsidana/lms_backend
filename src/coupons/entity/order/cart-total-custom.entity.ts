@@ -8,7 +8,7 @@ export class CartTotalCustomEntity{
     id:number;
 
     @Column({type:'enum',enum:DiscountType})
-    valueType:DiscountType
+    valueType:DiscountType;
 
     @Column()
     upto:number;

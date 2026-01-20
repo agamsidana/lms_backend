@@ -1,5 +1,4 @@
-import { IsEnum, ValidateNested } from "class-validator";
-import { ProductSegmentCriteria } from "../enum/product-segment-criteria.enum";
+import {ValidateNested } from "class-validator";
 import { PriceBasedCriteriaDto } from "./priceBasedCriteria.dto";
 import { Type } from "class-transformer";
 import { PurchaseFrequencyCriteriaDto } from "./purchaseFrequencyCriteria.dto";
