@@ -1,17 +1,16 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsNumber } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNumber } from 'class-validator';
 
-export class EvaluateDiscountDto{
+export class EvaluateDiscountDto {
+  @ApiProperty()
+  @IsNumber()
+  campaignId: number;
 
-    @ApiProperty()
-    @IsNumber()
-    campaignId:number;
+  @ApiProperty()
+  @IsNumber()
+  cartTotal: number;
 
-    @ApiProperty()
-    @IsNumber()
-    cartTotal:number;
-
-    @ApiProperty()
-    @IsNumber()
-    itemsCount:number;
+  @ApiProperty()
+  @IsNumber()
+  itemsCount: number;
 }

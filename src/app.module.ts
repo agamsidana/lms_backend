@@ -34,22 +34,56 @@ import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria
 import { MailModule } from './mail/mail.module';
 
 @Module({
-  imports: [TypeOrmModule.forRoot({
-    type:'mysql',
-    database:'Loyality_mng_sys',
-    host:'localhost',
-    username:'root',
-    password:'agam@1234',
-    entities:[AdminUserEntity,CampaignEntity,DiscountCouponEntity,OrderRuleEntity,WholeCartEntity,CartTotalCustomEntity,BulkPurchaseEntity,ShippingRuleEntity,RedemptionRulesEntity,NotificationEntity,LoyalityEntity,SegmentEntity,UserSegmentEntity,ProductSegmentEntity,DiscountCriteriaEntity,EngagementCriteriaEntity,MemberCriteriaEntity,PriceBasedCriteriaEntity,ProductInteractionCriteriaEntity,PurchaseFrequencyCriteriaEntity,StockLevelCriteriaEntity,TransactionCriteriaEntity],
-    synchronize:false,
-  }), AuthModule, AdminUsersModule, CampaignsModule, CouponsModule, RedemptionModule, NotificationModule, LoyaltyModule, SegmentModule, MailModule,],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'mysql',
+      database: 'Loyality_mng_sys',
+      host: 'localhost',
+      username: 'root',
+      password: 'agam@1234',
+      entities: [
+        AdminUserEntity,
+        CampaignEntity,
+        DiscountCouponEntity,
+        OrderRuleEntity,
+        WholeCartEntity,
+        CartTotalCustomEntity,
+        BulkPurchaseEntity,
+        ShippingRuleEntity,
+        RedemptionRulesEntity,
+        NotificationEntity,
+        LoyalityEntity,
+        SegmentEntity,
+        UserSegmentEntity,
+        ProductSegmentEntity,
+        DiscountCriteriaEntity,
+        EngagementCriteriaEntity,
+        MemberCriteriaEntity,
+        PriceBasedCriteriaEntity,
+        ProductInteractionCriteriaEntity,
+        PurchaseFrequencyCriteriaEntity,
+        StockLevelCriteriaEntity,
+        TransactionCriteriaEntity,
+      ],
+      synchronize: false,
+    }),
+    AuthModule,
+    AdminUsersModule,
+    CampaignsModule,
+    CouponsModule,
+    RedemptionModule,
+    NotificationModule,
+    LoyaltyModule,
+    SegmentModule,
+    MailModule,
+  ],
   controllers: [],
   providers: [],
 })
 export class AppModule implements OnModuleInit {
-  constructor(private adminSeedService:AdminSeedService ){}
+  constructor(private adminSeedService: AdminSeedService) {}
 
- async onModuleInit() {
+  async onModuleInit() {
     await this.adminSeedService.seedSuperAdmin();
   }
 }

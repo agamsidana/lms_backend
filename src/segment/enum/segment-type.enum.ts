@@ -1,4 +1,4 @@
-export enum SegmentType{
-    USER_SEGMENT="USER SEGMENT",
-    PRODUCT_SEGMENT="PRODUCT SEGMENT"
+export enum SegmentType {
+  USER_SEGMENT = 'USER SEGMENT',
+  PRODUCT_SEGMENT = 'PRODUCT SEGMENT',
 }

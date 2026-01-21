@@ -1,30 +1,31 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { RedemtionType } from "../enum/redemption-type.enum";
-import { UserEligiblity } from "../enum/user-eligiblity.enum";
-import { DiscountCouponEntity } from "src/coupons/entity/discount-coupon.entity";
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { RedemtionType } from '../enum/redemption-type.enum';
+import { UserEligiblity } from '../enum/user-eligiblity.enum';
+import { DiscountCouponEntity } from 'src/coupons/entity/discount-coupon.entity';
 
-@Entity({name:'RedemptionRules'})
-export class RedemptionRulesEntity{
+@Entity({ name: 'RedemptionRules' })
+export class RedemptionRulesEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column()
+  isUnlimitedUses: boolean;
 
-    @Column()
-    isUnlimitedUses:boolean;
+  @Column({ type: 'enum', enum: RedemtionType })
+  redemptionType: RedemtionType;
 
-    @Column({type:'enum',enum:RedemtionType})
-    redemptionType:RedemtionType;
+  @Column({ nullable: true })
+  maxUses: number;
 
-    @Column({nullable:true})
-    maxUses:number;
+  @Column({ type: 'enum', enum: UserEligiblity })
+  userEligiblity: UserEligiblity;
 
-    @Column({type:'enum',enum:UserEligiblity})
-    userEligiblity:UserEligiblity;
+  @Column({ nullable: true })
+  userLimit: number;
 
-    @Column({nullable:true})
-    userLimit:number;
-
-    @OneToOne(()=>DiscountCouponEntity,(discountCoupon)=>discountCoupon.redemption)
-    discount:DiscountCouponEntity;
-
+  @OneToOne(
+    () => DiscountCouponEntity,
+    (discountCoupon) => discountCoupon.redemption,
+  )
+  discount: DiscountCouponEntity;
 }

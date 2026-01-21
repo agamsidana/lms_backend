@@ -7,10 +7,9 @@ import { AdminSeedService } from './admin-seed.service';
 import { MailModule } from 'src/mail/mail.module';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([AdminUserEntity]),MailModule],
+  imports: [TypeOrmModule.forFeature([AdminUserEntity]), MailModule],
   controllers: [AdminUsersController],
-  providers: [AdminUsersService,AdminSeedService],
-  exports:[AdminUsersService,AdminSeedService]
+  providers: [AdminUsersService, AdminSeedService],
+  exports: [AdminUsersService, AdminSeedService],
 })
 export class AdminUsersModule {}
-

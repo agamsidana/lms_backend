@@ -1,21 +1,29 @@
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { ProductInteractionPattern } from "../enum/product-interaction-pattern.enum";
-import { ProductSegmentEntity } from "./product-segment.entity";
-
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { ProductInteractionPattern } from '../enum/product-interaction-pattern.enum';
+import { ProductSegmentEntity } from './product-segment.entity';
 
 @Entity()
-export class ProductInteractionCriteriaEntity{
+export class ProductInteractionCriteriaEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column({ type: 'enum', enum: ProductInteractionPattern })
+  productInteractionPattern: ProductInteractionPattern;
 
-    @Column({type:'enum',enum:ProductInteractionPattern})
-    productInteractionPattern:ProductInteractionPattern;
+  @Column()
+  timePeriod: number;
 
-    @Column()
-    timePeriod:number;
-
-    @OneToOne(()=>ProductSegmentEntity,(productSegment)=>productSegment.productInteractionCriteria,{onDelete:'CASCADE'})
-    @JoinColumn()
-    productSegment:ProductSegmentEntity;
+  @OneToOne(
+    () => ProductSegmentEntity,
+    (productSegment) => productSegment.productInteractionCriteria,
+    { onDelete: 'CASCADE' },
+  )
+  @JoinColumn()
+  productSegment: ProductSegmentEntity;
 }

@@ -1,30 +1,46 @@
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { RuleType } from "./enum/ruletype.enum";
-import { DiscountCouponEntity } from "../discount-coupon.entity";
-import { WholeCartEntity } from "./whole-cart.entity";
-import { CartTotalCustomEntity } from "./cart-total-custom.entity";
-import { BulkPurchaseEntity } from "./bulk-purchase.entity";
-
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { RuleType } from './enum/ruletype.enum';
+import { DiscountCouponEntity } from '../discount-coupon.entity';
+import { WholeCartEntity } from './whole-cart.entity';
+import { CartTotalCustomEntity } from './cart-total-custom.entity';
+import { BulkPurchaseEntity } from './bulk-purchase.entity';
 
 @Entity()
-export class OrderRuleEntity{
+export class OrderRuleEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column({ type: 'enum', enum: RuleType })
+  ruleType: RuleType;
 
-    @Column({type:'enum',enum:RuleType})
-    ruleType:RuleType;
+  @OneToOne(() => WholeCartEntity, (wholeCart) => wholeCart.orderRule, {
+    cascade: ['insert', 'remove'],
+  })
+  wholeCart: WholeCartEntity;
 
-    @OneToOne(()=>WholeCartEntity,(wholeCart)=>wholeCart.orderRule,{cascade:['insert','remove']})
-    wholeCart:WholeCartEntity;
+  @OneToOne(() => CartTotalCustomEntity, (cartcustom) => cartcustom.orderRule, {
+    cascade: ['insert', 'remove'],
+  })
+  cartTotalCustom: CartTotalCustomEntity;
 
-    @OneToOne(()=>CartTotalCustomEntity,(cartcustom)=>cartcustom.orderRule,{cascade:['insert','remove']})
-    cartTotalCustom:CartTotalCustomEntity;
+  @OneToOne(
+    () => BulkPurchaseEntity,
+    (bulkPurchase) => bulkPurchase.orderRule,
+    { cascade: ['insert', 'remove'] },
+  )
+  bulkPurchase: BulkPurchaseEntity;
 
-    @OneToOne(()=>BulkPurchaseEntity,(bulkPurchase)=>bulkPurchase.orderRule,{cascade:['insert','remove']})
-    bulkPurchase:BulkPurchaseEntity;
-
-    @OneToOne(()=>DiscountCouponEntity,(DiscountCoupon)=>DiscountCoupon.orderRule,{onDelete:'CASCADE'})
-    @JoinColumn()
-    discountCoupon:DiscountCouponEntity;
+  @OneToOne(
+    () => DiscountCouponEntity,
+    (DiscountCoupon) => DiscountCoupon.orderRule,
+    { onDelete: 'CASCADE' },
+  )
+  @JoinColumn()
+  discountCoupon: DiscountCouponEntity;
 }

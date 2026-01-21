@@ -1,4 +1,4 @@
-export enum DiscountType{
-    AMOUNT="AMOUNT",
-    PERCENT="PERCENT",
+export enum DiscountType {
+  AMOUNT = 'AMOUNT',
+  PERCENT = 'PERCENT',
 }

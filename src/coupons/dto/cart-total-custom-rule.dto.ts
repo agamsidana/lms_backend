@@ -1,82 +1,83 @@
-import { IsNumber, IsOptional,ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments, Validate, IsEnum } from "class-validator";
-import { DiscountType } from "../enum/discount-type.enum";
+import {
+  IsNumber,
+  IsOptional,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
+  ValidationArguments,
+  Validate,
+  IsEnum,
+} from 'class-validator';
+import { DiscountType } from '../enum/discount-type.enum';
 
-@ValidatorConstraint({name:'cartTotalCustomDiscountLogic', async:false})
-class cartTotalCustomLogicValidator implements ValidatorConstraintInterface{
+@ValidatorConstraint({ name: 'cartTotalCustomDiscountLogic', async: false })
+class cartTotalCustomLogicValidator implements ValidatorConstraintInterface {
+  validate(_: any, args: ValidationArguments): boolean {
+    const o = args.object as CartTotalCustomRuleDto;
 
-    validate( _: any, args: ValidationArguments): boolean {
+    const valueType = o.valueType;
 
-        const o=args.object as CartTotalCustomRuleDto;
-
-        const valueType=o.valueType;
-
-        if(valueType=="AMOUNT"){
-            if(o.minPercent || o.maxPercent) return false;
-        }
-
-        if(valueType=="PERCENT"){
-            if(o.minAmount || o.maxAmount) return false;
-        }
-
-        const hasMinAmount=o.minAmount;
-        const hasMaxAmount=o.maxAmount;
-        const hasMinPercent=o.minPercent;
-        const hasMaxPercent=o.maxPercent;
-
-        if(!hasMinAmount && !hasMaxAmount && !hasMaxPercent && !hasMinPercent) return false;
-
-        if((hasMinAmount && !hasMaxAmount) || (hasMaxAmount && !hasMinAmount)) return false;
-
-        if((hasMinPercent && !hasMaxPercent) || (hasMaxPercent && !hasMinPercent)) return false;
-        
-        if(hasMinAmount && (hasMinPercent || hasMaxPercent)) return false;
-        if(hasMaxAmount && (hasMinPercent || hasMaxPercent)) return false;
-
-        if(hasMinPercent && (hasMinAmount || hasMaxAmount)) return false;
-        if(hasMaxPercent && (hasMinAmount || hasMaxAmount)) return false;
-
-
-        return true
+    if (valueType == 'AMOUNT') {
+      if (o.minPercent || o.maxPercent) return false;
     }
 
-    defaultMessage(): string {
-        return "Cart Total Custom Rule Invalid: 1) provide either minAmount and maxAmount OR minPercent and maxPercent 2) Do not combine percent fields and amount fields 3) valueType must match provided fields" ;
+    if (valueType == 'PERCENT') {
+      if (o.minAmount || o.maxAmount) return false;
     }
 
+    const hasMinAmount = o.minAmount;
+    const hasMaxAmount = o.maxAmount;
+    const hasMinPercent = o.minPercent;
+    const hasMaxPercent = o.maxPercent;
+
+    if (!hasMinAmount && !hasMaxAmount && !hasMaxPercent && !hasMinPercent)
+      return false;
+
+    if ((hasMinAmount && !hasMaxAmount) || (hasMaxAmount && !hasMinAmount))
+      return false;
+
+    if ((hasMinPercent && !hasMaxPercent) || (hasMaxPercent && !hasMinPercent))
+      return false;
+
+    if (hasMinAmount && (hasMinPercent || hasMaxPercent)) return false;
+    if (hasMaxAmount && (hasMinPercent || hasMaxPercent)) return false;
+
+    if (hasMinPercent && (hasMinAmount || hasMaxAmount)) return false;
+    if (hasMaxPercent && (hasMinAmount || hasMaxAmount)) return false;
+
+    return true;
+  }
+
+  defaultMessage(): string {
+    return 'Cart Total Custom Rule Invalid: 1) provide either minAmount and maxAmount OR minPercent and maxPercent 2) Do not combine percent fields and amount fields 3) valueType must match provided fields';
+  }
 }
 
+export class CartTotalCustomRuleDto {
+  @IsNumber()
+  upto: number;
 
+  @IsEnum(DiscountType)
+  valueType: DiscountType;
 
+  @IsNumber()
+  orderValue: number;
 
-export class CartTotalCustomRuleDto{
+  @IsOptional()
+  @IsNumber()
+  minAmount: number;
 
-    @IsNumber()
-    upto:number;
+  @IsOptional()
+  @IsNumber()
+  maxAmount: number;
 
-    @IsEnum(DiscountType)
-    valueType:DiscountType;
+  @IsOptional()
+  @IsNumber()
+  minPercent: number;
 
-    @IsNumber()
-    orderValue:number;
+  @IsOptional()
+  @IsNumber()
+  maxPercent: number;
 
-    @IsOptional()
-    @IsNumber()
-    minAmount:number;
-
-    @IsOptional()
-    @IsNumber()
-    maxAmount:number;
-
-    @IsOptional()
-    @IsNumber()
-    minPercent:number;
-
-    @IsOptional()
-    @IsNumber()
-    maxPercent:number;
-
-    @Validate(cartTotalCustomLogicValidator)
-    private _:any;
-
-
+  @Validate(cartTotalCustomLogicValidator)
+  private _: any;
 }

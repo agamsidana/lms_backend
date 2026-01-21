@@ -7,8 +7,12 @@ import { CampaingEvaluationService } from './evaluation/campaign-evaluation.serv
 import { DiscountEvaluationService } from './evaluation/discount/discount.evaluation.service';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([CampaignEntity])],
+  imports: [TypeOrmModule.forFeature([CampaignEntity])],
   controllers: [CampaignsController],
-  providers: [CampaignsService,CampaingEvaluationService,DiscountEvaluationService]
+  providers: [
+    CampaignsService,
+    CampaingEvaluationService,
+    DiscountEvaluationService,
+  ],
 })
 export class CampaignsModule {}

@@ -1,54 +1,60 @@
-import { IsNumber, IsOptional, ValidatorConstraint,ValidatorConstraintInterface,ValidationArguments, Validate, IsEnum} from "class-validator";
-import { DiscountType } from "../enum/discount-type.enum";
+import {
+  IsNumber,
+  IsOptional,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
+  ValidationArguments,
+  Validate,
+  IsEnum,
+} from 'class-validator';
+import { DiscountType } from '../enum/discount-type.enum';
 
-@ValidatorConstraint({name:'bulkPurchaseDiscountLogic',async:false})
-class bulkPurchaseDiscountLogicValidator implements ValidatorConstraintInterface{
-    validate( _: any, args: ValidationArguments):boolean {
+@ValidatorConstraint({ name: 'bulkPurchaseDiscountLogic', async: false })
+class bulkPurchaseDiscountLogicValidator implements ValidatorConstraintInterface {
+  validate(_: any, args: ValidationArguments): boolean {
+    const o = args.object as BulkPurchaseRuleDto;
 
-        const o=args.object as BulkPurchaseRuleDto;
+    const valueType = o.valueType;
 
-        const valueType=o.valueType;
-
-        if(valueType=="PERCENT"){
-            if(o.amount) return false;
-        }
-
-        if(valueType=="AMOUNT"){
-            if(o.percent) return false;  
-        }
-
-        const hasPercent=o.percent;
-        const hasAmount=o.amount;
-
-        if((!hasPercent && !hasAmount) || (hasPercent && hasAmount)) return false;
-
-        return true;
+    if (valueType == DiscountType.PERCENT) {
+      if (o.amount) return false;
     }
 
-    defaultMessage(): string {
-        return "Bulk Purchase Rule Invalid: 1) provide either amount or percent. 2) Do not combine both amount and percent 3) valueType must match provided fields"
+    if (valueType == DiscountType.AMOUNT) {
+      if (o.percent) return false;
     }
+
+    const hasPercent = o.percent;
+    const hasAmount = o.amount;
+
+    if ((!hasPercent && !hasAmount) || (hasPercent && hasAmount)) return false;
+
+    return true;
+  }
+
+  defaultMessage(): string {
+    return 'Bulk Purchase Rule Invalid: 1) provide either amount or percent. 2) Do not combine both amount and percent 3) valueType must match provided fields';
+  }
 }
 
-export class BulkPurchaseRuleDto{
+export class BulkPurchaseRuleDto {
+  @IsEnum(DiscountType)
+  valueType: DiscountType;
 
-    @IsEnum(DiscountType)
-    valueType:DiscountType;
+  @IsNumber()
+  minOrderValue: number;
 
-    @IsNumber()
-    minOrderValue:number;
+  @IsNumber()
+  noOfItems: number;
 
-    @IsNumber()
-    noOfItems:number;
+  @IsNumber()
+  @IsOptional()
+  percent: number;
 
-    @IsNumber()
-    @IsOptional()
-    percent:number;
+  @IsNumber()
+  @IsOptional()
+  amount: number;
 
-    @IsNumber()
-    @IsOptional()
-    amount:number;
-
-    @Validate(bulkPurchaseDiscountLogicValidator)
-    private _:any;
+  @Validate(bulkPurchaseDiscountLogicValidator)
+  private _: any;
 }

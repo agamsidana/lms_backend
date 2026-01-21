@@ -5,8 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { SegmentEntity } from './entity/segment.entity';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([SegmentEntity])],
+  imports: [TypeOrmModule.forFeature([SegmentEntity])],
   controllers: [SegmentController],
-  providers: [SegmentService]
+  providers: [SegmentService],
 })
 export class SegmentModule {}

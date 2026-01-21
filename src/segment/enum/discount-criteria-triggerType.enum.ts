@@ -1,5 +1,5 @@
-export enum DiscountCriteriaTriggerType{
-    COUPON_USED="COUPON USED",
-    DISCOUNT_AVAILED="DISCOUNT AVAILED",
-    DISCOUNT_TYPE="DISCOUNT TYPE"
+export enum DiscountCriteriaTriggerType {
+  COUPON_USED = 'COUPON USED',
+  DISCOUNT_AVAILED = 'DISCOUNT AVAILED',
+  DISCOUNT_TYPE = 'DISCOUNT TYPE',
 }

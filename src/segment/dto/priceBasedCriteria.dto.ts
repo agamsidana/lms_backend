@@ -1,13 +1,12 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { IsNumber } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { IsNumber } from 'class-validator';
 
-export class PriceBasedCriteriaDto{
+export class PriceBasedCriteriaDto {
+  @ApiProperty()
+  @IsNumber()
+  minPrice: number;
 
-    @ApiProperty()
-    @IsNumber()
-    minPrice:number;
-
-    @ApiProperty()
-    @IsNumber()
-    maxPrice:number
+  @ApiProperty()
+  @IsNumber()
+  maxPrice: number;
 }

@@ -1,4 +1,4 @@
-export enum CampaignType{
-    DISCOUNT='DISCOUNT COUPON',
-    LOYALITY='LOYALITY PROGRAM'
+export enum CampaignType {
+  DISCOUNT = 'DISCOUNT COUPON',
+  LOYALITY = 'LOYALITY PROGRAM',
 }

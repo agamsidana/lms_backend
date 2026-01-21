@@ -1,6 +1,6 @@
-export enum FrequencyType{
-    HIGH_FREQUENCY="HIGH FREQUENCY",
-    REGULAR="REGULAR",
-    OCCASIONAL="OCCASIONAL",
-    REAR="REAR"
+export enum FrequencyType {
+  HIGH_FREQUENCY = 'HIGH FREQUENCY',
+  REGULAR = 'REGULAR',
+  OCCASIONAL = 'OCCASIONAL',
+  REAR = 'REAR',
 }

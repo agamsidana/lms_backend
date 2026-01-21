@@ -1,28 +1,36 @@
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { NotificationChannel } from "../enum/notification-channel.enum";
-import { CampaignEntity } from "src/campaigns/entity/campaign.entity";
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { NotificationChannel } from '../enum/notification-channel.enum';
+import { CampaignEntity } from 'src/campaigns/entity/campaign.entity';
 
 @Entity()
-export class NotificationEntity{
-    @PrimaryGeneratedColumn()
-    id:number;
+export class NotificationEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @Column({type:'enum',enum:NotificationChannel})
-    notificationChannel:NotificationChannel;
+  @Column({ type: 'enum', enum: NotificationChannel })
+  notificationChannel: NotificationChannel;
 
-    @Column()
-    header:string;
+  @Column()
+  header: string;
 
-    @Column()
-    body:string;
+  @Column()
+  body: string;
 
-    @Column({nullable:true})
-    btnName:string;
+  @Column({ nullable: true })
+  btnName: string;
 
-    @Column({nullable:true})
-    btnLink:string;
+  @Column({ nullable: true })
+  btnLink: string;
 
-    @OneToOne(()=>CampaignEntity,(campaign)=>campaign.notification,{onDelete:'CASCADE'})
-    @JoinColumn()
-    campaign:CampaignEntity;
+  @OneToOne(() => CampaignEntity, (campaign) => campaign.notification, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn()
+  campaign: CampaignEntity;
 }

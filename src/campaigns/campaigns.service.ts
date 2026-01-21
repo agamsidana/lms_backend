@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CampaignEntity } from './entity/campaign.entity';
 import { Repository } from 'typeorm';
@@ -24,156 +28,172 @@ import { LoyalityEntity } from 'src/loyalty/entity/loyalty.entity';
 
 @Injectable()
 export class CampaignsService {
-    constructor(@InjectRepository(CampaignEntity) private campaignEntityRepository:Repository<CampaignEntity>){}
+  constructor(
+    @InjectRepository(CampaignEntity)
+    private campaignEntityRepository: Repository<CampaignEntity>,
+  ) {}
 
-    async createDiscountCampaign(createDiscountCampaignDto:CreateDiscountCampaignDto){
+  async createDiscountCampaign(
+    createDiscountCampaignDto: CreateDiscountCampaignDto,
+  ) {
+    // Step-1- Create Campaign(top-level container) it only
+    // knows basic info plus type
+    const discountCampaign = this.campaignEntityRepository.create({
+      name: createDiscountCampaignDto.name,
+      description: createDiscountCampaignDto.description,
+      startDate: createDiscountCampaignDto.startDate,
+      endDate: createDiscountCampaignDto.endDate,
+      type: CampaignType.DISCOUNT,
+    });
 
-        // Step-1- Create Campaign(top-level container) it only
-        // knows basic info plus type
-        const discountCampaign=this.campaignEntityRepository.create({
-            name:createDiscountCampaignDto.name,
-            description:createDiscountCampaignDto.description,
-            startDate:createDiscountCampaignDto.startDate,
-            endDate:createDiscountCampaignDto.endDate,
-            type:CampaignType.DISCOUNT
-        });
+    //create notificationEntity instance and attach it to discountCampaign
+    const notification = new NotificationEntity();
+    Object.assign(notification, createDiscountCampaignDto.notification);
+    discountCampaign.notification = notification;
 
-        //create notificationEntity instance and attach it to discountCampaign
-        const notification=new NotificationEntity();
-        Object.assign(notification,createDiscountCampaignDto.notification);
-        discountCampaign.notification=notification;
+    //step-2- Create RedemptionRules
+    const redemption = new RedemptionRulesEntity();
+    Object.assign(redemption, createDiscountCampaignDto.redemptionRules);
 
-        //step-2- Create RedemptionRules
-        const redemption=new RedemptionRulesEntity();
-        Object.assign(redemption,createDiscountCampaignDto.redemptionRules);
+    // Step-3- Create Discount Coupon
+    // discount defines:1) category-order/shipping 2) redemption rules for discountCampaign
+    const discount = new DiscountCouponEntity();
+    discount.discountCategory =
+      createDiscountCampaignDto.discountDetails.discountCategory;
+    discount.redemption = redemption;
 
-        // Step-3- Create Discount Coupon
-        // discount defines:1) category-order/shipping 2) redemption rules for discountCampaign
-        const discount=new DiscountCouponEntity()
-        discount.discountCategory=createDiscountCampaignDto.discountDetails.discountCategory;
-        discount.redemption=redemption;
-
-        //Step-4- Extract Rule Dto
-        // Rule Dto decides which rule applies
-        const ruleDto=createDiscountCampaignDto.discountDetails.rule;
-        //Rule category must match discount category
-        if(ruleDto.category!==discount.discountCategory){
-            throw new BadRequestException('Discount category and rule Category must match');
-        }
-
-        //Step-5 Order-based Rules
-        //orderRule exists Only for Order Category
-        const orderRule=new OrderRuleEntity();
-        orderRule.ruleType=ruleDto.ruleType;
-
-        switch(ruleDto.ruleType){
-            //WholeCartDiscount
-            case RuleType.WHOLE_CART:{
-               //validate ruleConfig against Dto
-               const validated=validateWithDto(WholeCartRuleDto,ruleDto.ruleConfig);
-
-               //map validated config to entity
-               const wholeCart=new WholeCartEntity();
-               Object.assign(wholeCart,validated);
-
-               //attach rule implementation
-               orderRule.wholeCart=wholeCart;
-               break;
-            }
-
-            //CartTotalCustom
-            case RuleType.CART_CUSTOM:{
-                const validated=validateWithDto(CartTotalCustomRuleDto,ruleDto.ruleConfig);
-
-                const cartCustom=new CartTotalCustomEntity();
-                Object.assign(cartCustom,validated);
-
-                orderRule.cartTotalCustom=cartCustom;
-                break;
-            }
-            
-            //BulkPurchase
-            case RuleType.BULK:{
-                const validated=validateWithDto(BulkPurchaseRuleDto,ruleDto.ruleConfig);
-
-                const bulk=new BulkPurchaseEntity();
-                Object.assign(bulk,validated);
-
-                orderRule.bulkPurchase=bulk;
-                break;
-            }
-
-            //FreeShipping
-            case RuleType.FREE_SHIPPING:{
-                const validate=validateWithDto(FreeShippingRuleDto,ruleDto.ruleConfig);
-
-                //shipping has its own rule entity(not orderRule)
-                const shippingRule=new ShippingRuleEntity();
-                shippingRule.ruleType=RuleType.FREE_SHIPPING;
-
-                Object.assign(shippingRule,validate);
-
-                //Link shipping Rule to Discount
-                discount.shippingRule=shippingRule;
-                break;
-            }
-
-        }
-
-       // we have created orderRule entity every time but attached/save only when Order Category
-       if(discount.discountCategory===DiscountCategory.ORDER) discount.orderRule=orderRule;
-       //Campaign->Discount
-       discountCampaign.discount=discount;
-       //Cascade saves:Campaign->Discount->Rule->Concrete Rule
-       return await this.campaignEntityRepository.save(discountCampaign);
-    }
-    
-    async createLoyaltyCampaign(createLoyaltyCampaignDto:CreateLoyaltyCampaignDto){
-
-        // Step-1-Create Campaign(top-level-Container)
-        const loyaltyCampaign=this.campaignEntityRepository.create({
-            name:createLoyaltyCampaignDto.name,
-            description:createLoyaltyCampaignDto.description,
-            startDate:createLoyaltyCampaignDto.startDate,
-            endDate:createLoyaltyCampaignDto.endDate,
-            type:CampaignType.LOYALITY
-        });
-
-        //create notificationEntity instance and attach it to loyaltyCampaign
-        const notification=new NotificationEntity();
-        Object.assign(notification,createLoyaltyCampaignDto.notification);
-        loyaltyCampaign.notification=notification;
-
-        // Step-2- Create Loyality and assign it to campaignEntity
-        const loyalty=new LoyalityEntity();
-        Object.assign(loyalty,createLoyaltyCampaignDto.loyaltyDetails);
-        //Campaign->Loyalty
-        loyaltyCampaign.loyalty=loyalty;
-
-        // Step-3 Cascade saves:Campaign->Loyalty
-        return await this.campaignEntityRepository.save(loyaltyCampaign);
-
-    }
-    
-    async findCampaigns(page:number,limit:number){
-        return await this.campaignEntityRepository.find({
-            skip:(page-1)*limit,
-            take:limit,
-        });
+    //Step-4- Extract Rule Dto
+    // Rule Dto decides which rule applies
+    const ruleDto = createDiscountCampaignDto.discountDetails.rule;
+    //Rule category must match discount category
+    if (ruleDto.category !== discount.discountCategory) {
+      throw new BadRequestException(
+        'Discount category and rule Category must match',
+      );
     }
 
-    async findOneCampaign(id:number){
-        const campaign=await this.campaignEntityRepository.findOneBy({id});
-        if(!campaign) throw new NotFoundException('campaign not found');
-        return campaign;
+    //Step-5 Order-based Rules
+    //orderRule exists Only for Order Category
+    const orderRule = new OrderRuleEntity();
+    orderRule.ruleType = ruleDto.ruleType;
+
+    switch (ruleDto.ruleType) {
+      //WholeCartDiscount
+      case RuleType.WHOLE_CART: {
+        //validate ruleConfig against Dto
+        const validated = validateWithDto(WholeCartRuleDto, ruleDto.ruleConfig);
+
+        //map validated config to entity
+        const wholeCart = new WholeCartEntity();
+        Object.assign(wholeCart, validated);
+
+        //attach rule implementation
+        orderRule.wholeCart = wholeCart;
+        break;
+      }
+
+      //CartTotalCustom
+      case RuleType.CART_CUSTOM: {
+        const validated = validateWithDto(
+          CartTotalCustomRuleDto,
+          ruleDto.ruleConfig,
+        );
+
+        const cartCustom = new CartTotalCustomEntity();
+        Object.assign(cartCustom, validated);
+
+        orderRule.cartTotalCustom = cartCustom;
+        break;
+      }
+
+      //BulkPurchase
+      case RuleType.BULK: {
+        const validated = validateWithDto(
+          BulkPurchaseRuleDto,
+          ruleDto.ruleConfig,
+        );
+
+        const bulk = new BulkPurchaseEntity();
+        Object.assign(bulk, validated);
+
+        orderRule.bulkPurchase = bulk;
+        break;
+      }
+
+      //FreeShipping
+      case RuleType.FREE_SHIPPING: {
+        const validate = validateWithDto(
+          FreeShippingRuleDto,
+          ruleDto.ruleConfig,
+        );
+
+        //shipping has its own rule entity(not orderRule)
+        const shippingRule = new ShippingRuleEntity();
+        shippingRule.ruleType = RuleType.FREE_SHIPPING;
+
+        Object.assign(shippingRule, validate);
+
+        //Link shipping Rule to Discount
+        discount.shippingRule = shippingRule;
+        break;
+      }
     }
 
-    async deleteOneCampaign(id:number){
-        const campaign=await this.campaignEntityRepository.findOneBy({id});
-        if(!campaign){
-            throw new NotFoundException('campaign not found');
-        }
+    // we have created orderRule entity every time but attached/save only when Order Category
+    if (discount.discountCategory === DiscountCategory.ORDER)
+      discount.orderRule = orderRule;
+    //Campaign->Discount
+    discountCampaign.discount = discount;
+    //Cascade saves:Campaign->Discount->Rule->Concrete Rule
+    return await this.campaignEntityRepository.save(discountCampaign);
+  }
 
-        return await this.campaignEntityRepository.remove(campaign);
+  async createLoyaltyCampaign(
+    createLoyaltyCampaignDto: CreateLoyaltyCampaignDto,
+  ) {
+    // Step-1-Create Campaign(top-level-Container)
+    const loyaltyCampaign = this.campaignEntityRepository.create({
+      name: createLoyaltyCampaignDto.name,
+      description: createLoyaltyCampaignDto.description,
+      startDate: createLoyaltyCampaignDto.startDate,
+      endDate: createLoyaltyCampaignDto.endDate,
+      type: CampaignType.LOYALITY,
+    });
+
+    //create notificationEntity instance and attach it to loyaltyCampaign
+    const notification = new NotificationEntity();
+    Object.assign(notification, createLoyaltyCampaignDto.notification);
+    loyaltyCampaign.notification = notification;
+
+    // Step-2- Create Loyality and assign it to campaignEntity
+    const loyalty = new LoyalityEntity();
+    Object.assign(loyalty, createLoyaltyCampaignDto.loyaltyDetails);
+    //Campaign->Loyalty
+    loyaltyCampaign.loyalty = loyalty;
+
+    // Step-3 Cascade saves:Campaign->Loyalty
+    return await this.campaignEntityRepository.save(loyaltyCampaign);
+  }
+
+  async findCampaigns(page: number, limit: number) {
+    return await this.campaignEntityRepository.find({
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+  }
+
+  async findOneCampaign(id: number) {
+    const campaign = await this.campaignEntityRepository.findOneBy({ id });
+    if (!campaign) throw new NotFoundException('campaign not found');
+    return campaign;
+  }
+
+  async deleteOneCampaign(id: number) {
+    const campaign = await this.campaignEntityRepository.findOneBy({ id });
+    if (!campaign) {
+      throw new NotFoundException('campaign not found');
     }
+
+    return await this.campaignEntityRepository.remove(campaign);
+  }
 }

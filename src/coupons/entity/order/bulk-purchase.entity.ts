@@ -1,30 +1,36 @@
-import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from "typeorm";
-import { OrderRuleEntity } from "./order-rule.entity";
-import { DiscountType } from "src/coupons/enum/discount-type.enum";
+import {
+  Column,
+  Entity,
+  JoinColumn,
+  OneToOne,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import { OrderRuleEntity } from './order-rule.entity';
+import { DiscountType } from 'src/coupons/enum/discount-type.enum';
 
 @Entity()
-export class BulkPurchaseEntity{
+export class BulkPurchaseEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column({ type: 'enum', enum: DiscountType })
+  valueType: DiscountType;
 
-    @Column({type:'enum',enum:DiscountType})
-    valueType:DiscountType;
+  @Column()
+  minOrderValue: number;
 
-    @Column()
-    minOrderValue:number;
+  @Column()
+  noOfItems: number;
 
-    @Column()
-    noOfItems:number;
+  @Column({ nullable: true })
+  percent: number;
 
-    @Column({nullable:true})
-    percent:number;
+  @Column({ nullable: true })
+  amount: number;
 
-    @Column({nullable:true})
-    amount:number;
-
-    @OneToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.bulkPurchase,{onDelete:'CASCADE'})
-    @JoinColumn()
-    orderRule:OrderRuleEntity;
-
+  @OneToOne(() => OrderRuleEntity, (orderRule) => orderRule.bulkPurchase, {
+    onDelete: 'CASCADE',
+  })
+  @JoinColumn()
+  orderRule: OrderRuleEntity;
 }

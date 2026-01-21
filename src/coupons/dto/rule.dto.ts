@@ -1,19 +1,24 @@
-import { IsDefined, IsEnum } from "class-validator";
-import { DiscountCategory } from "../enum/discount-category.enum";
-import { RuleType } from "../entity/order/enum/ruletype.enum";
-import { ApiProperty } from "@nestjs/swagger";
+import { IsDefined, IsEnum } from 'class-validator';
+import { DiscountCategory } from '../enum/discount-category.enum';
+import { RuleType } from '../entity/order/enum/ruletype.enum';
+import { ApiProperty } from '@nestjs/swagger';
 
-export class RuleDto{
+export class RuleDto {
+  @ApiProperty({
+    enum: DiscountCategory,
+    example: `${DiscountCategory.ORDER} | ${DiscountCategory.REWARD} | ${DiscountCategory.SHIPPING}`,
+  })
+  @IsEnum(DiscountCategory)
+  category: DiscountCategory;
 
-    @ApiProperty({enum:DiscountCategory,example:`${DiscountCategory.ORDER} | ${DiscountCategory.REWARD} | ${DiscountCategory.SHIPPING}`})
-    @IsEnum(DiscountCategory)
-    category:DiscountCategory;
+  @ApiProperty({
+    enum: RuleType,
+    example: `${RuleType.WHOLE_CART} | ${RuleType.CART_CUSTOM} | ${RuleType.BULK} | ${RuleType.FREE_SHIPPING}`,
+  })
+  @IsEnum(RuleType)
+  ruleType: RuleType;
 
-    @ApiProperty({enum:RuleType,example:`${RuleType.WHOLE_CART} | ${RuleType.CART_CUSTOM} | ${RuleType.BULK} | ${RuleType.FREE_SHIPPING}`})
-    @IsEnum(RuleType)
-    ruleType:RuleType;
-
-    @ApiProperty()
-    @IsDefined()
-    ruleConfig:unknown;
+  @ApiProperty()
+  @IsDefined()
+  ruleConfig: unknown;
 }
