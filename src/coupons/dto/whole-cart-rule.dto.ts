@@ -15,14 +15,16 @@ class wholeCartDiscountLogicValidator implements ValidatorConstraintInterface {
   validate(_: any, args: ValidationArguments): boolean {
     const o = args.object as WholeCartRuleDto;
 
+    console.log(o);
+
     const valueType = o.valueType;
 
-    if (valueType == 'PERCENT') {
-      if (o.amount) return false;
+    if (valueType === DiscountType.AMOUNT) {
+      if (o.percent) return false;
     }
 
-    if (valueType == 'AMOUNT') {
-      if (o.percent) return false;
+    if (valueType === DiscountType.PERCENT) {
+      if (o.amount) return false;
     }
 
     const hasAmount = o.amount;

@@ -59,7 +59,7 @@ export class CampaignsService {
     // discount defines:1) category-order/shipping 2) redemption rules for discountCampaign
     const discount = new DiscountCouponEntity();
     discount.discountCategory =
-      createDiscountCampaignDto.discountDetails.discountCategory;
+    createDiscountCampaignDto.discountDetails.discountCategory;
     discount.redemption = redemption;
 
     //Step-4- Extract Rule Dto
@@ -179,6 +179,9 @@ export class CampaignsService {
     return await this.campaignEntityRepository.find({
       skip: (page - 1) * limit,
       take: limit,
+      relations: {
+        notification: true,
+      },
     });
   }
 

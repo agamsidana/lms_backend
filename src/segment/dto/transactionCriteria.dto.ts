@@ -2,6 +2,7 @@ import {
   IsEnum,
   IsISO8601,
   IsNumber,
+  IsOptional,
   Validate,
   ValidationArguments,
   ValidatorConstraint,
@@ -61,14 +62,17 @@ export class TransactionCriteriaDto {
   comparisonOperator: ComparisonOperators;
 
   @ApiProperty({ example: '2026-01-01T00:00:00Z' })
+  @IsOptional()
   @IsISO8601()
   fromDate: string;
 
   @ApiProperty({ example: '2026-02-28T23:59:59Z' })
+  @IsOptional()
   @IsISO8601()
   toDate: string;
 
   @ApiProperty()
+  @IsOptional()
   @IsNumber()
   value: number;
 

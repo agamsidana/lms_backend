@@ -52,7 +52,7 @@ export class CreateLoyaltyDto {
   })
   @IsEnum(PointAccumulationEnum)
   ruleType: PointAccumulationEnum;
-
+  
   @ApiProperty({ example: 100 })
   @IsNumber()
   @IsOptional()

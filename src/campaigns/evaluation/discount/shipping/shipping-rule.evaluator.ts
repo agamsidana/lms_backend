@@ -1,5 +1,4 @@
 import { ShippingRuleEntity } from 'src/coupons/entity/shipping/shipping-rule.entity';
-import { EvaluateDiscountDto } from '../../dto/evaluate-discount.dto';
 import { RuleType } from 'src/coupons/entity/order/enum/ruletype.enum';
 import { evaluateFreeShipping } from './evaluators/free-shipping.evaluator';
 import { EvaluateInputDto } from '../../dto/evaluate-input.dto';

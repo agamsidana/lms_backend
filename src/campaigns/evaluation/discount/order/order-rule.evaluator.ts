@@ -1,5 +1,4 @@
 import { OrderRuleEntity } from 'src/coupons/entity/order/order-rule.entity';
-import { EvaluateDiscountDto } from '../../dto/evaluate-discount.dto';
 import { RuleType } from 'src/coupons/entity/order/enum/ruletype.enum';
 import { evaluateWholeCart } from './evaluators/whole-cart.evaluator';
 import { evaluateBulkPurchase } from './evaluators/bulk-purchase.evaluator';

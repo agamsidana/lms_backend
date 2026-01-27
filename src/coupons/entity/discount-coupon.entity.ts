@@ -5,7 +5,6 @@ import {
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { DiscountType } from '../enum/discount-type.enum';
 import { CampaignEntity } from 'src/campaigns/entity/campaign.entity';
 import { DiscountCategory } from '../enum/discount-category.enum';
 import { OrderRuleEntity } from './order/order-rule.entity';

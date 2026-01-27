@@ -1,4 +1,3 @@
-import { EvaluateDiscountDto } from 'src/campaigns/evaluation/dto/evaluate-discount.dto';
 import { EvaluateInputDto } from 'src/campaigns/evaluation/dto/evaluate-input.dto';
 import { ShippingRuleEntity } from 'src/coupons/entity/shipping/shipping-rule.entity';
 

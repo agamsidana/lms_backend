@@ -28,7 +28,7 @@ export class AuthGaurd implements CanActivate {
 
     try {
       const payLoad = await this.jwtService.verifyAsync(token, {
-        secret: 'agam@123',
+        secret: process.env.JWT_SECRET,
       });
       request['user'] = payLoad;
     } catch (err) {

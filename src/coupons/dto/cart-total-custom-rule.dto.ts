@@ -16,11 +16,11 @@ class cartTotalCustomLogicValidator implements ValidatorConstraintInterface {
 
     const valueType = o.valueType;
 
-    if (valueType == 'AMOUNT') {
+    if (valueType == DiscountType.AMOUNT) {
       if (o.minPercent || o.maxPercent) return false;
     }
 
-    if (valueType == 'PERCENT') {
+    if (valueType == DiscountType.PERCENT) {
       if (o.minAmount || o.maxAmount) return false;
     }
 

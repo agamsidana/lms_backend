@@ -32,15 +32,17 @@ import { PurchaseFrequencyCriteriaEntity } from './segment/entity/purchase-frequ
 import { StockLevelCriteriaEntity } from './segment/entity/stock-level-criteria.entity';
 import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria.entity';
 import { MailModule } from './mail/mail.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
       type: 'mysql',
-      database: 'Loyality_mng_sys',
-      host: 'localhost',
-      username: 'root',
-      password: 'agam@1234',
+      database: process.env.DB_NAME,
+      host: process.env.DB_HOST,
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
       entities: [
         AdminUserEntity,
         CampaignEntity,
