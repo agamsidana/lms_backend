@@ -17,7 +17,6 @@ import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
 import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
 import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
 import { EvaluateInputDto } from './evaluation/dto/evaluate-input.dto';
-import { CreateLoyaltyCampaignDto } from './dto/createLoyalty-campaign.dto';
 
 @Controller('campaigns')
 export class CampaignsController {
@@ -37,18 +36,7 @@ export class CampaignsController {
       createDiscountCampaignDto,
     );
   }
-
-  @ApiBody({ type: CreateLoyaltyCampaignDto })
-  @ApiOperation({ summary: 'create loyalty coupon campaign' })
-  @Post('/loyalty')
-  async createLoyaltyCampaign(
-    @Body() createLoyaltyCampaignDto: CreateLoyaltyCampaignDto,
-  ) {
-    return await this.campaignsService.createLoyaltyCampaign(
-      createLoyaltyCampaignDto,
-    );
-  }
-
+  
   @ApiQuery({ name: 'page', required: false })
   @ApiQuery({ name: 'limit', required: false })
   @ApiOperation({ summary: 'Get all Campaigns' })

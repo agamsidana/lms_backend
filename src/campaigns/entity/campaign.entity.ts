@@ -2,7 +2,6 @@ import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { CampaignType } from '../enum/campaign-type.enum';
 import { DiscountCouponEntity } from 'src/coupons/entity/discount-coupon.entity';
 import { NotificationEntity } from 'src/notification/entity/notification.entity';
-import { LoyalityEntity } from 'src/loyalty/entity/loyalty.entity';
 
 @Entity()
 export class CampaignEntity {
@@ -31,11 +30,6 @@ export class CampaignEntity {
     cascade: ['insert', 'remove'],
   })
   discount: DiscountCouponEntity;
-
-  @OneToOne(() => LoyalityEntity, (loyalty) => loyalty.campaign, {
-    cascade: ['insert', 'remove'],
-  })
-  loyalty: LoyalityEntity;
 
   @OneToOne(() => NotificationEntity, (notification) => notification.campaign, {
     cascade: ['insert', 'remove'],

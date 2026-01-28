@@ -17,8 +17,6 @@ import { RedemptionModule } from './redemption/redemption.module';
 import { RedemptionRulesEntity } from './redemption/entity/redemption-rules.entity';
 import { NotificationModule } from './notification/notification.module';
 import { NotificationEntity } from './notification/entity/notification.entity';
-import { LoyaltyModule } from './loyalty/loyalty.module';
-import { LoyalityEntity } from './loyalty/entity/loyalty.entity';
 import { SegmentModule } from './segment/segment.module';
 import { SegmentEntity } from './segment/entity/segment.entity';
 import { UserSegmentEntity } from './segment/entity/user-segment.entity';
@@ -54,7 +52,6 @@ import { ConfigModule } from '@nestjs/config';
         ShippingRuleEntity,
         RedemptionRulesEntity,
         NotificationEntity,
-        LoyalityEntity,
         SegmentEntity,
         UserSegmentEntity,
         ProductSegmentEntity,
@@ -75,7 +72,6 @@ import { ConfigModule } from '@nestjs/config';
     CouponsModule,
     RedemptionModule,
     NotificationModule,
-    LoyaltyModule,
     SegmentModule,
     MailModule,
   ],
