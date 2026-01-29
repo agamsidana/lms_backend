@@ -25,7 +25,9 @@ export class RedemptionRulesEntity {
 
   @OneToOne(
     () => DiscountCouponEntity,
-    (discountCoupon) => discountCoupon.redemption,
+    (discountCoupon) => discountCoupon.redemption,{
+      onDelete:'CASCADE'
+    }
   )
   discount: DiscountCouponEntity;
 }

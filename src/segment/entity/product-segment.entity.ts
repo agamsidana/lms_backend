@@ -1,9 +1,10 @@
-import { Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Entity, JoinColumn, ManyToMany, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { SegmentEntity } from './segment.entity';
 import { PriceBasedCriteriaEntity } from './price-based-criteria.entity';
 import { PurchaseFrequencyCriteriaEntity } from './purchase-frequency-criteria.entity';
 import { StockLevelCriteriaEntity } from './stock-level-criteria.entity';
 import { ProductInteractionCriteriaEntity } from './product-interaction-criteria.entity';
+import { PromotionEntity } from 'src/promotion/entity/promotion.entity';
 
 @Entity()
 export class ProductSegmentEntity {
@@ -43,4 +44,7 @@ export class ProductSegmentEntity {
   })
   @JoinColumn()
   segment: SegmentEntity;
+
+  @ManyToMany(()=>PromotionEntity,(promotionEntity)=>promotionEntity.productSegments)
+  promotions:PromotionEntity[];
 }

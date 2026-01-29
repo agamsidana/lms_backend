@@ -31,6 +31,8 @@ import { StockLevelCriteriaEntity } from './segment/entity/stock-level-criteria.
 import { TransactionCriteriaEntity } from './segment/entity/transaction-criteria.entity';
 import { MailModule } from './mail/mail.module';
 import { ConfigModule } from '@nestjs/config';
+import { PromotionModule } from './promotion/promotion.module';
+import { PromotionEntity } from './promotion/entity/promotion.entity';
 
 @Module({
   imports: [
@@ -63,6 +65,7 @@ import { ConfigModule } from '@nestjs/config';
         PurchaseFrequencyCriteriaEntity,
         StockLevelCriteriaEntity,
         TransactionCriteriaEntity,
+        PromotionEntity
       ],
       synchronize: false,
     }),
@@ -74,6 +77,7 @@ import { ConfigModule } from '@nestjs/config';
     NotificationModule,
     SegmentModule,
     MailModule,
+    PromotionModule,
   ],
   controllers: [],
   providers: [],

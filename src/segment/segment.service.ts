@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { SegmentEntity } from './entity/segment.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { CreateSegmentDto } from './dto/createSegment.dto';
 import { SegmentType } from './enum/segment-type.enum';
 import { MemberCriteriaEntity } from './entity/member-criteria.entity';
@@ -14,12 +14,15 @@ import { DiscountCriteriaEntity } from './entity/discount-criteria.entity';
 import { UserSegmentEntity } from './entity/user-segment.entity';
 import { ProductSegmentEntity } from './entity/product-segment.entity';
 import { ProductInteractionCriteriaEntity } from './entity/product-interaction-criteria.entity';
+import { ProductInteractionCriteriaDto } from './dto/productInteractionCriteria.dto';
 
 @Injectable()
 export class SegmentService {
   constructor(
     @InjectRepository(SegmentEntity)
     private segmentRepo: Repository<SegmentEntity>,
+    @InjectRepository(ProductSegmentEntity)
+    private productSegmentRepo:Repository<ProductSegmentEntity>
   ) {}
 
   async createSegment(createSegmentDto: CreateSegmentDto) {
@@ -42,7 +45,7 @@ export class SegmentService {
     }
     if (
       createSegmentDto.type == SegmentType.PRODUCT_SEGMENT &&
-      createSegmentDto.type
+      createSegmentDto.userSegment
     ) {
       throw new BadRequestException(
         'segment type must match with provided segmentType',
@@ -170,6 +173,9 @@ export class SegmentService {
     return await this.segmentRepo.find({
       skip: (page - 1) * limit,
       take: limit,
+      relations:{
+        productSegment:true
+      }
     });
   }
 
@@ -181,5 +187,11 @@ export class SegmentService {
     const segment = await this.segmentRepo.findOneBy({ id });
     if (!segment) throw new BadRequestException('segment not found');
     return await this.segmentRepo.remove(segment);
+  }
+
+  async findProductSegments(productSegmentId:number[]){
+    return await this.productSegmentRepo.find({
+      where:{id:In(productSegmentId)}
+    });
   }
 }
