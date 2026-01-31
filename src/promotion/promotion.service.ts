@@ -43,7 +43,8 @@ export class PromotionService {
         skip:(page-1)*limit,
         take:limit,
         relations:{
-            productSegments:true
+            productSegments:true,
+            notification:true
         }
     });
    }

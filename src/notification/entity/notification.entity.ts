@@ -20,7 +20,7 @@ export class NotificationEntity {
   @Column()
   header: string;
 
-  @Column()
+  @Column({nullable:true})
   body: string;
 
   @Column({ nullable: true })

@@ -16,6 +16,7 @@ export class CreateNotificationDto {
 
   @ApiProperty()
   @IsString()
+  @IsOptional()
   body: string;
 
   @ApiProperty({ example: 'optional' })

@@ -7,10 +7,12 @@ import {
   ValidatorConstraint,
   ValidatorConstraintInterface,
   Validate,
+  IsString,
 } from 'class-validator';
 import { RedemtionType } from '../enum/redemption-type.enum';
 import { UserEligiblity } from '../enum/user-eligiblity.enum';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ReccuringType } from '../enum/recurring-type.enum';
 
 @ValidatorConstraint({ name: 'RedemptionRulesValidator', async: false })
 class RedemptionRulesLogicValidator implements ValidatorConstraintInterface {
@@ -60,6 +62,27 @@ export class RedemptionRulesDto {
   @IsNumber()
   @IsOptional()
   userLimit: number;
+
+  @ApiProperty()
+  @IsString()
+  validDays:string;
+
+  @ApiProperty()
+  @IsString()
+  validTimeStart:string;
+
+  @ApiProperty()
+  @IsString()
+  validTimeEnd:string;
+
+  @ApiProperty()
+  @IsBoolean()
+  isReccuring:boolean;
+
+  @ApiProperty()
+  @IsOptional()
+  @IsEnum(ReccuringType)
+  reccuringValidity:ReccuringType
 
   @Validate(RedemptionRulesLogicValidator)
   private _: any;

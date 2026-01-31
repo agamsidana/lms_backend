@@ -1,13 +1,15 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn, Timestamp } from 'typeorm';
 import { RedemtionType } from '../enum/redemption-type.enum';
 import { UserEligiblity } from '../enum/user-eligiblity.enum';
 import { DiscountCouponEntity } from 'src/coupons/entity/discount-coupon.entity';
+import { ReccuringType } from '../enum/recurring-type.enum';
 
 @Entity({ name: 'RedemptionRules' })
 export class RedemptionRulesEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
+  //Usage-Controll
   @Column()
   isUnlimitedUses: boolean;
 
@@ -22,6 +24,22 @@ export class RedemptionRulesEntity {
 
   @Column({ nullable: true })
   userLimit: number;
+
+  //Timming
+  @Column()
+  validDays:string;
+
+  @Column({type:'time'})
+  validTimeStart:string;
+
+  @Column({type:'time'})
+  validTimeEnd:string;
+
+  @Column()
+  isReccuring:boolean;
+
+  @Column({nullable:true,type:'enum',enum:ReccuringType})
+  reccuringValidity:ReccuringType;
 
   @OneToOne(
     () => DiscountCouponEntity,

@@ -23,14 +23,14 @@ export class ShippingRuleEntity {
   @Column({ type: 'enum', enum: ShippingMethods })
   shippingMethod: ShippingMethods;
 
-  @Column({ type: 'simple-array' })
-  countries: string[];
+  @Column()
+  countries: string;
 
-  @Column({ type: 'simple-array' })
-  states: string[];
+  @Column({nullable:true})
+  states: string;
 
-  @Column({ type: 'simple-array' })
-  cities: string[];
+  @Column({nullable:true})
+  cities: string;
 
   @OneToOne(
     () => DiscountCouponEntity,
