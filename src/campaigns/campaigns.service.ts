@@ -25,6 +25,8 @@ import { RedemptionRulesEntity } from 'src/redemption/entity/redemption-rules.en
 import { NotificationEntity } from 'src/notification/entity/notification.entity';
 import { CategoryBasedRuleDto } from 'src/coupons/dto/category-based-rule.dto';
 import { CategoryDiscountEntity } from 'src/coupons/entity/order/category-discount.entity';
+import { BrandBasedRuleDto } from 'src/coupons/dto/brand-based-rule.dto';
+import { BrandDiscountEntity } from 'src/coupons/entity/order/brand-discount.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -134,11 +136,30 @@ export class CampaignsService {
           const entity=new CategoryDiscountEntity();
           Object.assign(entity,dto);
           return entity;
-        })
+        });
 
        orderRule.categoryBased=categoryEntities;
        break;
 
+      }
+
+      //Brand-based
+      case RuleType.BRAND:{
+        const arrayValue=Object.values(ruleDto.ruleConfig as Object).find((value)=>Array.isArray(value));
+        const validatedArray:BrandBasedRuleDto[]=[];
+      
+        arrayValue?.forEach((brand)=>{
+          validatedArray.push(validateWithDto(BrandBasedRuleDto,brand));
+        });
+
+        const brandEntities=validatedArray.map((dto)=>{
+          const entity=new BrandDiscountEntity();
+          Object.assign(entity,dto);
+          return entity;
+        });
+
+        orderRule.brandBased=brandEntities;
+        break;
       }
 
       //FreeShipping
