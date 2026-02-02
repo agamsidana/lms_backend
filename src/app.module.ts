@@ -33,6 +33,7 @@ import { MailModule } from './mail/mail.module';
 import { ConfigModule } from '@nestjs/config';
 import { PromotionModule } from './promotion/promotion.module';
 import { PromotionEntity } from './promotion/entity/promotion.entity';
+import { CategoryDiscountEntity } from './coupons/entity/order/category-discount.entity';
 
 @Module({
   imports: [
@@ -65,7 +66,8 @@ import { PromotionEntity } from './promotion/entity/promotion.entity';
         PurchaseFrequencyCriteriaEntity,
         StockLevelCriteriaEntity,
         TransactionCriteriaEntity,
-        PromotionEntity
+        PromotionEntity,
+        CategoryDiscountEntity
       ],
       synchronize: false,
     }),

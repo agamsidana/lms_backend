@@ -23,6 +23,8 @@ import { FreeShippingRuleDto } from 'src/coupons/dto/freeshipping-rule.dto';
 import { DiscountCategory } from 'src/coupons/enum/discount-category.enum';
 import { RedemptionRulesEntity } from 'src/redemption/entity/redemption-rules.entity';
 import { NotificationEntity } from 'src/notification/entity/notification.entity';
+import { CategoryBasedRuleDto } from 'src/coupons/dto/category-based-rule.dto';
+import { CategoryDiscountEntity } from 'src/coupons/entity/order/category-discount.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -116,6 +118,27 @@ export class CampaignsService {
 
         orderRule.bulkPurchase = bulk;
         break;
+      }
+
+      //Category-based
+       case RuleType.CATEGORY:{
+
+        const arrayValue=Object.values(ruleDto.ruleConfig as object).find((value)=>Array.isArray(value));
+        const validatedArray:CategoryBasedRuleDto[]=[];
+
+        arrayValue?.forEach((category)=>{
+          validatedArray.push(validateWithDto(CategoryBasedRuleDto,category));
+        });
+
+        const categoryEntities=validatedArray.map((dto)=>{
+          const entity=new CategoryDiscountEntity();
+          Object.assign(entity,dto);
+          return entity;
+        })
+
+       orderRule.categoryBased=categoryEntities;
+       break;
+
       }
 
       //FreeShipping

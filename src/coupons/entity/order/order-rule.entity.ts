@@ -2,6 +2,7 @@ import {
   Column,
   Entity,
   JoinColumn,
+  OneToMany,
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm';
@@ -10,6 +11,7 @@ import { DiscountCouponEntity } from '../discount-coupon.entity';
 import { WholeCartEntity } from './whole-cart.entity';
 import { CartTotalCustomEntity } from './cart-total-custom.entity';
 import { BulkPurchaseEntity } from './bulk-purchase.entity';
+import { CategoryDiscountEntity } from './category-discount.entity';
 
 @Entity()
 export class OrderRuleEntity {
@@ -35,6 +37,9 @@ export class OrderRuleEntity {
     { cascade: ['insert', 'remove'] },
   )
   bulkPurchase: BulkPurchaseEntity;
+
+  @OneToMany(()=>CategoryDiscountEntity,(categoryDiscount)=>categoryDiscount.orderRule,{cascade:['insert','remove']})
+  categoryBased:CategoryDiscountEntity[];
 
   @OneToOne(
     () => DiscountCouponEntity,
