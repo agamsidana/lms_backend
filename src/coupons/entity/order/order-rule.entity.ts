@@ -13,6 +13,7 @@ import { CartTotalCustomEntity } from './cart-total-custom.entity';
 import { BulkPurchaseEntity } from './bulk-purchase.entity';
 import { CategoryDiscountEntity } from './category-discount.entity';
 import { BrandDiscountEntity } from './brand-discount.entity';
+import { ProductDiscountEntity } from './product-discount.entity';
 
 @Entity()
 export class OrderRuleEntity {
@@ -44,6 +45,9 @@ export class OrderRuleEntity {
 
   @OneToMany(()=>BrandDiscountEntity,(brandDiscount)=>brandDiscount.orderRule,{cascade:['insert','remove']})
   brandBased:BrandDiscountEntity[];
+
+  @OneToMany(()=>ProductDiscountEntity,(productDiscount)=>productDiscount.orderRule,{cascade:['insert','remove']})
+  productBased:ProductDiscountEntity[];
 
   @OneToOne(
     () => DiscountCouponEntity,

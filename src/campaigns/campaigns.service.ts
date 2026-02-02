@@ -27,6 +27,8 @@ import { CategoryBasedRuleDto } from 'src/coupons/dto/category-based-rule.dto';
 import { CategoryDiscountEntity } from 'src/coupons/entity/order/category-discount.entity';
 import { BrandBasedRuleDto } from 'src/coupons/dto/brand-based-rule.dto';
 import { BrandDiscountEntity } from 'src/coupons/entity/order/brand-discount.entity';
+import { ProductBasedRuleDto } from 'src/coupons/dto/product-based-rule.dto';
+import { ProductDiscountEntity } from 'src/coupons/entity/order/product-discount.entity';
 
 @Injectable()
 export class CampaignsService {
@@ -159,6 +161,27 @@ export class CampaignsService {
         });
 
         orderRule.brandBased=brandEntities;
+        break;
+      }
+
+      //Product-based
+      case RuleType.PRODUCT:{
+        const arrayValue=Object.values(ruleDto.ruleConfig as Object).find((value)=>Array.isArray(value));
+        const validatedArray:ProductBasedRuleDto[]=[];
+
+        arrayValue?.forEach((product)=>{
+          validatedArray.push(validateWithDto(ProductBasedRuleDto,product));
+        });
+
+        const productEntities=validatedArray.map((dto)=>{
+          const entity=new ProductDiscountEntity();
+          Object.assign(entity,dto);
+          return entity;
+        });
+
+        orderRule.productBased=productEntities;
+
+        console.log(orderRule);
         break;
       }
 

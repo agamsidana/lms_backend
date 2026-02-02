@@ -35,6 +35,7 @@ import { PromotionModule } from './promotion/promotion.module';
 import { PromotionEntity } from './promotion/entity/promotion.entity';
 import { CategoryDiscountEntity } from './coupons/entity/order/category-discount.entity';
 import { BrandDiscountEntity } from './coupons/entity/order/brand-discount.entity';
+import { ProductDiscountEntity } from './coupons/entity/order/product-discount.entity';
 
 @Module({
   imports: [
@@ -69,7 +70,8 @@ import { BrandDiscountEntity } from './coupons/entity/order/brand-discount.entit
         TransactionCriteriaEntity,
         PromotionEntity,
         CategoryDiscountEntity,
-        BrandDiscountEntity
+        BrandDiscountEntity,
+        ProductDiscountEntity
       ],
       synchronize: false,
     }),
