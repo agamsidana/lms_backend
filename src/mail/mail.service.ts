@@ -3,7 +3,7 @@ import nodemailer, { Transporter } from 'nodemailer';
 
 @Injectable()
 export class MailService {
-  private transporter:Transporter;
+  private transporter: Transporter;
 
   constructor() {
     this.transporter = nodemailer.createTransport({
@@ -19,7 +19,7 @@ export class MailService {
 
   async sendPasswordReset(email: string, resetlink: string) {
     await this.transporter.sendMail({
-      from: 'sidanaagam@gmail.com',
+      from: process.env.SMTP_FROM_EMAIL,
       to: email,
       subject: 'reset your password',
       html: `<h3>${resetlink}</h3>`,

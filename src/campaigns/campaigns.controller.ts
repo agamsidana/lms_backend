@@ -14,16 +14,10 @@ import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
 import { ApiBody, ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
-import { EvaluateDiscountDto } from './evaluation/dto/evaluate-discount.dto';
-import { CampaingEvaluationService } from './evaluation/campaign-evaluation.service';
-import { EvaluateInputDto } from './evaluation/dto/evaluate-input.dto';
 
 @Controller('campaigns')
 export class CampaignsController {
-  constructor(
-    private campaignsService: CampaignsService,
-    private campaignEvaluationService: CampaingEvaluationService,
-  ) {}
+  constructor(private campaignsService: CampaignsService) {}
 
   @ApiBody({ type: CreateDiscountCampaignDto })
   @ApiOperation({ summary: 'create discount coupon campaign' })
@@ -61,24 +55,5 @@ export class CampaignsController {
   @Delete(':id')
   async deleteOneCampaign(@Param('id', ParseIntPipe) id: number) {
     return await this.campaignsService.deleteOneCampaign(id);
-  }
-
-  @ApiBody({ type: EvaluateDiscountDto })
-  @ApiOperation({
-    summary:
-      'Evaluate Discount based on particular discount Campaign and cartTotal',
-  })
-  @Post('/evaluate-discount')
-  evaluateCampaign(@Body() evaluateDiscountDto: EvaluateDiscountDto) {
-    return this.campaignEvaluationService.evaluateDiscount(evaluateDiscountDto);
-  }
-
-  @ApiBody({ type: EvaluateInputDto })
-  @ApiOperation({
-    summary: 'Evaluate Best discount from all Discount Campaigns',
-  })
-  @Post('/discount/evaluate-best')
-  evaluateAllCampaigns(@Body() evaluateInputDto: EvaluateInputDto) {
-    return this.campaignEvaluationService.evaluateAllDiscount(evaluateInputDto);
   }
 }
