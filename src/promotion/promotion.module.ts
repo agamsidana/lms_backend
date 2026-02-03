@@ -6,8 +6,8 @@ import { PromotionEntity } from './entity/promotion.entity';
 import { SegmentModule } from 'src/segment/segment.module';
 
 @Module({
-  imports:[TypeOrmModule.forFeature([PromotionEntity]),SegmentModule],
+  imports: [TypeOrmModule.forFeature([PromotionEntity]), SegmentModule],
   providers: [PromotionService],
-  controllers: [PromotionController]
+  controllers: [PromotionController],
 })
 export class PromotionModule {}

@@ -22,8 +22,8 @@ export class AdminSeedService {
       return;
     }
 
-    const email = 'sidanaagam@gmail.com';
-    const password = 'agam@123';
+    const email = process.env.SUPER_ADMIN_EMAIL;
+    const password = process.env.SUPER_ADMIN_PASSWORD;
 
     const hashedPassword = await bcrypt.hash(password, 10);
 

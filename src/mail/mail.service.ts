@@ -1,18 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import nodemailer from 'nodemailer';
+import nodemailer, { Transporter } from 'nodemailer';
 
 @Injectable()
 export class MailService {
-  private transporter;
+  private transporter:Transporter;
 
   constructor() {
     this.transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
+      host: process.env.SMTP_HOST,
       port: 587,
       secure: false,
       auth: {
-        user: 'sidanaagam@gmail.com',
-        pass: 'azoo uefl jzpi jvcx',
+        user: process.env.SMTP_FROM_EMAIL,
+        pass: process.env.SMTP_PASSWORD,
       },
     });
   }

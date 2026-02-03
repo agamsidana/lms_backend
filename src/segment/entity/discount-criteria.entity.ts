@@ -11,7 +11,7 @@ import { ComparisonOperators } from '../enum/comparison-operators.enum';
 import { DiscountCriteriaValueType } from '../enum/discount-criteria-value.enum';
 import { UserSegmentEntity } from './user-segment.entity';
 
-@Entity()
+@Entity({ name: 'discount_criteria' })
 export class DiscountCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

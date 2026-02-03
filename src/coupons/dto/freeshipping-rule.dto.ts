@@ -1,4 +1,4 @@
-import { IsArray, IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator';
 import { RuleType } from '../entity/order/enum/ruletype.enum';
 import { ShippingMethods } from '../entity/shipping/enum/shipping-methods.enum';
 

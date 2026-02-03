@@ -9,7 +9,7 @@ import { RuleType } from '../order/enum/ruletype.enum';
 import { DiscountCouponEntity } from '../discount-coupon.entity';
 import { ShippingMethods } from './enum/shipping-methods.enum';
 
-@Entity()
+@Entity({ name: 'shipping_rule' })
 export class ShippingRuleEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -26,10 +26,10 @@ export class ShippingRuleEntity {
   @Column()
   countries: string;
 
-  @Column({nullable:true})
+  @Column({ nullable: true })
   states: string;
 
-  @Column({nullable:true})
+  @Column({ nullable: true })
   cities: string;
 
   @OneToOne(

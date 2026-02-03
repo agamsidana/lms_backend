@@ -8,7 +8,7 @@ import {
 import { stockLevel } from '../enum/stock-level.enum';
 import { ProductSegmentEntity } from './product-segment.entity';
 
-@Entity()
+@Entity({ name: 'stock_level_criteria' })
 export class StockLevelCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

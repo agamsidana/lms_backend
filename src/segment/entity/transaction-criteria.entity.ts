@@ -10,7 +10,7 @@ import { Operators } from '../enum/operators.emum';
 import { ComparisonOperators } from '../enum/comparison-operators.enum';
 import { UserSegmentEntity } from './user-segment.entity';
 
-@Entity()
+@Entity({ name: 'transaction_criteria' })
 export class TransactionCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

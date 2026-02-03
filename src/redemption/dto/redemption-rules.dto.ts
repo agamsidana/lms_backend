@@ -65,24 +65,24 @@ export class RedemptionRulesDto {
 
   @ApiProperty()
   @IsString()
-  validDays:string;
+  validDays: string;
 
   @ApiProperty()
   @IsString()
-  validTimeStart:string;
+  validTimeStart: string;
 
   @ApiProperty()
   @IsString()
-  validTimeEnd:string;
+  validTimeEnd: string;
 
   @ApiProperty()
   @IsBoolean()
-  isReccuring:boolean;
+  isReccuring: boolean;
 
   @ApiProperty()
   @IsOptional()
   @IsEnum(ReccuringType)
-  reccuringValidity:ReccuringType
+  reccuringValidity: ReccuringType;
 
   @Validate(RedemptionRulesLogicValidator)
   private _: any;

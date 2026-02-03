@@ -8,7 +8,7 @@ import {
 import { ProductInteractionPattern } from '../enum/product-interaction-pattern.enum';
 import { ProductSegmentEntity } from './product-segment.entity';
 
-@Entity()
+@Entity({ name: 'product_interaction_criteria' })
 export class ProductInteractionCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

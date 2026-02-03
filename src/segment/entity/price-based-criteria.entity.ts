@@ -7,7 +7,7 @@ import {
 } from 'typeorm';
 import { ProductSegmentEntity } from './product-segment.entity';
 
-@Entity()
+@Entity({ name: 'price_based_criteria' })
 export class PriceBasedCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

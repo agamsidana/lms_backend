@@ -1,22 +1,20 @@
-import { IsNumber, IsOptional, IsString } from "class-validator";
+import { IsNumber, IsOptional, IsString } from 'class-validator';
 
-export class BrandBasedRuleDto{
+export class BrandBasedRuleDto {
+  @IsString()
+  name: string;
 
-    @IsString()
-    name:string;
+  @IsOptional()
+  @IsNumber()
+  percent: number;
 
-    @IsOptional()
-    @IsNumber()
-    percent:number;
+  @IsOptional()
+  @IsNumber()
+  amount: number;
 
-    @IsOptional()
-    @IsNumber()
-    amount:number;
+  @IsNumber()
+  minOrderValue: number;
 
-    @IsNumber()
-    minOrderValue:number;
-
-    @IsNumber()
-    upto:number;
-    
+  @IsNumber()
+  upto: number;
 }

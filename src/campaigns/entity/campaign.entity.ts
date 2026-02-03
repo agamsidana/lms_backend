@@ -3,7 +3,7 @@ import { CampaignType } from '../enum/campaign-type.enum';
 import { DiscountCouponEntity } from 'src/coupons/entity/discount-coupon.entity';
 import { NotificationEntity } from 'src/notification/entity/notification.entity';
 
-@Entity()
+@Entity({ name: 'campaign' })
 export class CampaignEntity {
   @PrimaryGeneratedColumn()
   id: number;

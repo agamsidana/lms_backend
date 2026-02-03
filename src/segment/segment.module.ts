@@ -6,9 +6,9 @@ import { SegmentEntity } from './entity/segment.entity';
 import { ProductSegmentEntity } from './entity/product-segment.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([SegmentEntity,ProductSegmentEntity])],
+  imports: [TypeOrmModule.forFeature([SegmentEntity, ProductSegmentEntity])],
   controllers: [SegmentController],
   providers: [SegmentService],
-  exports:[SegmentService]
+  exports: [SegmentService],
 })
 export class SegmentModule {}

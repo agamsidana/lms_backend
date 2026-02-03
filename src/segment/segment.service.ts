@@ -14,7 +14,6 @@ import { DiscountCriteriaEntity } from './entity/discount-criteria.entity';
 import { UserSegmentEntity } from './entity/user-segment.entity';
 import { ProductSegmentEntity } from './entity/product-segment.entity';
 import { ProductInteractionCriteriaEntity } from './entity/product-interaction-criteria.entity';
-import { ProductInteractionCriteriaDto } from './dto/productInteractionCriteria.dto';
 
 @Injectable()
 export class SegmentService {
@@ -22,7 +21,7 @@ export class SegmentService {
     @InjectRepository(SegmentEntity)
     private segmentRepo: Repository<SegmentEntity>,
     @InjectRepository(ProductSegmentEntity)
-    private productSegmentRepo:Repository<ProductSegmentEntity>
+    private productSegmentRepo: Repository<ProductSegmentEntity>,
   ) {}
 
   async createSegment(createSegmentDto: CreateSegmentDto) {
@@ -173,9 +172,9 @@ export class SegmentService {
     return await this.segmentRepo.find({
       skip: (page - 1) * limit,
       take: limit,
-      relations:{
-        productSegment:true
-      }
+      relations: {
+        productSegment: true,
+      },
     });
   }
 
@@ -189,9 +188,9 @@ export class SegmentService {
     return await this.segmentRepo.remove(segment);
   }
 
-  async findProductSegments(productSegmentId:number[]){
+  async findProductSegments(productSegmentId: number[]) {
     return await this.productSegmentRepo.find({
-      where:{id:In(productSegmentId)}
+      where: { id: In(productSegmentId) },
     });
   }
 }

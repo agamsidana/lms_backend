@@ -15,7 +15,7 @@ import { CategoryDiscountEntity } from './category-discount.entity';
 import { BrandDiscountEntity } from './brand-discount.entity';
 import { ProductDiscountEntity } from './product-discount.entity';
 
-@Entity()
+@Entity({ name: 'order_rule' })
 export class OrderRuleEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -40,14 +40,26 @@ export class OrderRuleEntity {
   )
   bulkPurchase: BulkPurchaseEntity;
 
-  @OneToMany(()=>CategoryDiscountEntity,(categoryDiscount)=>categoryDiscount.orderRule,{cascade:['insert','remove']})
-  categoryBased:CategoryDiscountEntity[];
+  @OneToMany(
+    () => CategoryDiscountEntity,
+    (categoryDiscount) => categoryDiscount.orderRule,
+    { cascade: ['insert', 'remove'] },
+  )
+  categoryBased: CategoryDiscountEntity[];
 
-  @OneToMany(()=>BrandDiscountEntity,(brandDiscount)=>brandDiscount.orderRule,{cascade:['insert','remove']})
-  brandBased:BrandDiscountEntity[];
+  @OneToMany(
+    () => BrandDiscountEntity,
+    (brandDiscount) => brandDiscount.orderRule,
+    { cascade: ['insert', 'remove'] },
+  )
+  brandBased: BrandDiscountEntity[];
 
-  @OneToMany(()=>ProductDiscountEntity,(productDiscount)=>productDiscount.orderRule,{cascade:['insert','remove']})
-  productBased:ProductDiscountEntity[];
+  @OneToMany(
+    () => ProductDiscountEntity,
+    (productDiscount) => productDiscount.orderRule,
+    { cascade: ['insert', 'remove'] },
+  )
+  productBased: ProductDiscountEntity[];
 
   @OneToOne(
     () => DiscountCouponEntity,

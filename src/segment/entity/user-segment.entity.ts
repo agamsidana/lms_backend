@@ -5,7 +5,7 @@ import { EngagementCriteriaEntity } from './engagement-criteria.entity';
 import { DiscountCriteriaEntity } from './discount-criteria.entity';
 import { TransactionCriteriaEntity } from './transaction-criteria.entity';
 
-@Entity()
+@Entity({ name: 'user_segment' })
 export class UserSegmentEntity {
   @PrimaryGeneratedColumn()
   id: number;

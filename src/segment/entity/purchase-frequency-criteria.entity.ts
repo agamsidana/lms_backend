@@ -8,7 +8,7 @@ import {
 import { FrequencyType } from '../enum/frequency-type.enum';
 import { ProductSegmentEntity } from './product-segment.entity';
 
-@Entity()
+@Entity({ name: 'purchase_frequency_criteria' })
 export class PurchaseFrequencyCriteriaEntity {
   @PrimaryGeneratedColumn()
   id: number;

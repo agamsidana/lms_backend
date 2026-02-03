@@ -1,29 +1,28 @@
-import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
-import { OrderRuleEntity } from "./order-rule.entity";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { OrderRuleEntity } from './order-rule.entity';
 
+@Entity({ name: 'brand_discount' })
+export class BrandDiscountEntity {
+  @PrimaryGeneratedColumn()
+  id: number;
 
-@Entity()
-export class BrandDiscountEntity{
+  @Column()
+  name: string;
 
-    @PrimaryGeneratedColumn()
-    id:number;
+  @Column({ nullable: true })
+  percent: number;
 
-    @Column()
-    name:string;
+  @Column({ nullable: true })
+  amount: number;
 
-    @Column({nullable:true})
-    percent:number;
+  @Column()
+  minOrderValue: number;
 
-    @Column({nullable:true})
-    amount:number;
+  @Column()
+  upto: number;
 
-    @Column()
-    minOrderValue:number;
-
-    @Column()
-    upto:number;
-
-    @ManyToOne(()=>OrderRuleEntity,(orderRule)=>orderRule.brandBased,{onDelete:'CASCADE'})
-    orderRule:OrderRuleEntity;
-
+  @ManyToOne(() => OrderRuleEntity, (orderRule) => orderRule.brandBased, {
+    onDelete: 'CASCADE',
+  })
+  orderRule: OrderRuleEntity;
 }

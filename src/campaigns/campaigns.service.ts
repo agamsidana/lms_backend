@@ -63,7 +63,7 @@ export class CampaignsService {
     // discount defines:1) category-order/shipping 2) redemption rules for discountCampaign
     const discount = new DiscountCouponEntity();
     discount.discountCategory =
-    createDiscountCampaignDto.discountDetails.discountCategory;
+      createDiscountCampaignDto.discountDetails.discountCategory;
     discount.redemption = redemption;
 
     //Step-4- Extract Rule Dto
@@ -125,61 +125,65 @@ export class CampaignsService {
       }
 
       //Category-based
-       case RuleType.CATEGORY:{
+      case RuleType.CATEGORY: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+        const validatedArray: CategoryBasedRuleDto[] = [];
 
-        const arrayValue=Object.values(ruleDto.ruleConfig as object).find((value)=>Array.isArray(value));
-        const validatedArray:CategoryBasedRuleDto[]=[];
-
-        arrayValue?.forEach((category)=>{
-          validatedArray.push(validateWithDto(CategoryBasedRuleDto,category));
+        arrayValue?.forEach((category) => {
+          validatedArray.push(validateWithDto(CategoryBasedRuleDto, category));
         });
 
-        const categoryEntities=validatedArray.map((dto)=>{
-          const entity=new CategoryDiscountEntity();
-          Object.assign(entity,dto);
+        const categoryEntities = validatedArray.map((dto) => {
+          const entity = new CategoryDiscountEntity();
+          Object.assign(entity, dto);
           return entity;
         });
 
-       orderRule.categoryBased=categoryEntities;
-       break;
-
+        orderRule.categoryBased = categoryEntities;
+        break;
       }
 
       //Brand-based
-      case RuleType.BRAND:{
-        const arrayValue=Object.values(ruleDto.ruleConfig as Object).find((value)=>Array.isArray(value));
-        const validatedArray:BrandBasedRuleDto[]=[];
-      
-        arrayValue?.forEach((brand)=>{
-          validatedArray.push(validateWithDto(BrandBasedRuleDto,brand));
+      case RuleType.BRAND: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+        const validatedArray: BrandBasedRuleDto[] = [];
+
+        arrayValue?.forEach((brand) => {
+          validatedArray.push(validateWithDto(BrandBasedRuleDto, brand));
         });
 
-        const brandEntities=validatedArray.map((dto)=>{
-          const entity=new BrandDiscountEntity();
-          Object.assign(entity,dto);
+        const brandEntities = validatedArray.map((dto) => {
+          const entity = new BrandDiscountEntity();
+          Object.assign(entity, dto);
           return entity;
         });
 
-        orderRule.brandBased=brandEntities;
+        orderRule.brandBased = brandEntities;
         break;
       }
 
       //Product-based
-      case RuleType.PRODUCT:{
-        const arrayValue=Object.values(ruleDto.ruleConfig as Object).find((value)=>Array.isArray(value));
-        const validatedArray:ProductBasedRuleDto[]=[];
+      case RuleType.PRODUCT: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+        const validatedArray: ProductBasedRuleDto[] = [];
 
-        arrayValue?.forEach((product)=>{
-          validatedArray.push(validateWithDto(ProductBasedRuleDto,product));
+        arrayValue?.forEach((product) => {
+          validatedArray.push(validateWithDto(ProductBasedRuleDto, product));
         });
 
-        const productEntities=validatedArray.map((dto)=>{
-          const entity=new ProductDiscountEntity();
-          Object.assign(entity,dto);
+        const productEntities = validatedArray.map((dto) => {
+          const entity = new ProductDiscountEntity();
+          Object.assign(entity, dto);
           return entity;
         });
 
-        orderRule.productBased=productEntities;
+        orderRule.productBased = productEntities;
 
         console.log(orderRule);
         break;

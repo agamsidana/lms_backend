@@ -1,4 +1,4 @@
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn, Timestamp } from 'typeorm';
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { RedemtionType } from '../enum/redemption-type.enum';
 import { UserEligiblity } from '../enum/user-eligiblity.enum';
 import { DiscountCouponEntity } from 'src/coupons/entity/discount-coupon.entity';
@@ -27,25 +27,26 @@ export class RedemptionRulesEntity {
 
   //Timming
   @Column()
-  validDays:string;
+  validDays: string;
 
-  @Column({type:'time'})
-  validTimeStart:string;
+  @Column({ type: 'time' })
+  validTimeStart: string;
 
-  @Column({type:'time'})
-  validTimeEnd:string;
+  @Column({ type: 'time' })
+  validTimeEnd: string;
 
   @Column()
-  isReccuring:boolean;
+  isReccuring: boolean;
 
-  @Column({nullable:true,type:'enum',enum:ReccuringType})
-  reccuringValidity:ReccuringType;
+  @Column({ nullable: true, type: 'enum', enum: ReccuringType })
+  reccuringValidity: ReccuringType;
 
   @OneToOne(
     () => DiscountCouponEntity,
-    (discountCoupon) => discountCoupon.redemption,{
-      onDelete:'CASCADE'
-    }
+    (discountCoupon) => discountCoupon.redemption,
+    {
+      onDelete: 'CASCADE',
+    },
   )
   discount: DiscountCouponEntity;
 }

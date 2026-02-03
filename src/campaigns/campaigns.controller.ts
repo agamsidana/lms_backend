@@ -36,7 +36,7 @@ export class CampaignsController {
       createDiscountCampaignDto,
     );
   }
-  
+
   @ApiQuery({ name: 'page', required: false })
   @ApiQuery({ name: 'limit', required: false })
   @ApiOperation({ summary: 'Get all Campaigns' })

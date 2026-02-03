@@ -8,7 +8,7 @@ import {
 import { OrderRuleEntity } from './order-rule.entity';
 import { DiscountType } from 'src/coupons/enum/discount-type.enum';
 
-@Entity()
+@Entity({ name: 'cart_total_custom' })
 export class CartTotalCustomEntity {
   @PrimaryGeneratedColumn()
   id: number;

@@ -9,7 +9,7 @@ import { NotificationChannel } from '../enum/notification-channel.enum';
 import { CampaignEntity } from 'src/campaigns/entity/campaign.entity';
 import { PromotionEntity } from 'src/promotion/entity/promotion.entity';
 
-@Entity()
+@Entity({ name: 'notification' })
 export class NotificationEntity {
   @PrimaryGeneratedColumn()
   id: number;
@@ -20,7 +20,7 @@ export class NotificationEntity {
   @Column()
   header: string;
 
-  @Column({nullable:true})
+  @Column({ nullable: true })
   body: string;
 
   @Column({ nullable: true })
@@ -30,13 +30,17 @@ export class NotificationEntity {
   btnLink: string;
 
   @OneToOne(() => CampaignEntity, (campaign) => campaign.notification, {
-    nullable:true,
+    nullable: true,
     onDelete: 'CASCADE',
   })
   @JoinColumn()
   campaign: CampaignEntity;
 
-  @OneToOne(()=>PromotionEntity,(promotionEntity)=>promotionEntity.notification,{onDelete:'CASCADE',nullable:true})
+  @OneToOne(
+    () => PromotionEntity,
+    (promotionEntity) => promotionEntity.notification,
+    { onDelete: 'CASCADE', nullable: true },
+  )
   @JoinColumn()
-  promotion:PromotionEntity;
+  promotion: PromotionEntity;
 }

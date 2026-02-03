@@ -9,7 +9,7 @@ import { SegmentType } from '../enum/segment-type.enum';
 import { UserSegmentEntity } from './user-segment.entity';
 import { ProductSegmentEntity } from './product-segment.entity';
 
-@Entity()
+@Entity({ name: 'segment' })
 export class SegmentEntity {
   @PrimaryGeneratedColumn()
   id: number;
