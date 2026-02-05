@@ -1,4 +1,4 @@
-import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsNumber, IsOptional, IsString, Max } from 'class-validator';
 
 export class ProductBasedRuleDto {
   @IsString()
@@ -6,6 +6,7 @@ export class ProductBasedRuleDto {
 
   @IsOptional()
   @IsNumber()
+  @Max(100)
   percent: number;
 
   @IsOptional()

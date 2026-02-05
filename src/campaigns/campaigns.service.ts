@@ -29,6 +29,10 @@ import { BrandBasedRuleDto } from 'src/coupons/dto/brand-based-rule.dto';
 import { BrandDiscountEntity } from 'src/coupons/entity/order/brand-discount.entity';
 import { ProductBasedRuleDto } from 'src/coupons/dto/product-based-rule.dto';
 import { ProductDiscountEntity } from 'src/coupons/entity/order/product-discount.entity';
+import { validateRedemptionRules } from 'src/redemption/validation/redemption-rules.validation';
+import { validateWholeCart } from 'src/coupons/validation/whole-cart.validation';
+import { validatecartTotalCustom } from 'src/coupons/validation/cart-total-custom.validation';
+import { validateBulkPurchase } from 'src/coupons/validation/bulk-purchase.validation';
 
 @Injectable()
 export class CampaignsService {
@@ -56,6 +60,7 @@ export class CampaignsService {
     discountCampaign.notification = notification;
 
     //step-2- Create RedemptionRules
+    validateRedemptionRules(createDiscountCampaignDto.redemptionRules);
     const redemption = new RedemptionRulesEntity();
     Object.assign(redemption, createDiscountCampaignDto.redemptionRules);
 
@@ -86,6 +91,7 @@ export class CampaignsService {
       case RuleType.WHOLE_CART: {
         //validate ruleConfig against Dto
         const validated = validateWithDto(WholeCartRuleDto, ruleDto.ruleConfig);
+        validateWholeCart(validated);
 
         //map validated config to entity
         const wholeCart = new WholeCartEntity();
@@ -102,6 +108,7 @@ export class CampaignsService {
           CartTotalCustomRuleDto,
           ruleDto.ruleConfig,
         );
+        validatecartTotalCustom(validated);
 
         const cartCustom = new CartTotalCustomEntity();
         Object.assign(cartCustom, validated);
@@ -116,6 +123,7 @@ export class CampaignsService {
           BulkPurchaseRuleDto,
           ruleDto.ruleConfig,
         );
+        validateBulkPurchase(validated);
 
         const bulk = new BulkPurchaseEntity();
         Object.assign(bulk, validated);
@@ -185,7 +193,6 @@ export class CampaignsService {
 
         orderRule.productBased = productEntities;
 
-        console.log(orderRule);
         break;
       }
 
@@ -205,6 +212,12 @@ export class CampaignsService {
         //Link shipping Rule to Discount
         discount.shippingRule = shippingRule;
         break;
+      }
+
+      default: {
+        throw new BadRequestException(
+          `Unsupported rule type: ${ruleDto.ruleType}`,
+        );
       }
     }
 
@@ -238,7 +251,6 @@ export class CampaignsService {
     if (!campaign) {
       throw new NotFoundException('campaign not found');
     }
-
     return await this.campaignEntityRepository.remove(campaign);
   }
 }

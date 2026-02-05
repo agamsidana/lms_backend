@@ -32,7 +32,6 @@ export class AuthGaurd implements CanActivate {
       });
       request['user'] = payLoad;
     } catch (err) {
-      console.log(err.message, err.name);
       throw new UnauthorizedException('Invalid Token');
     }
 

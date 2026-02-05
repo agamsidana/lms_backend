@@ -32,7 +32,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('Loyalty Managment System API')
-    .addServer('http://192.168.29.170:3000')
+    .addServer('http://192.168.29.168:3000')
     .build();
 
   const doucumentFactory = () => SwaggerModule.createDocument(app, config);

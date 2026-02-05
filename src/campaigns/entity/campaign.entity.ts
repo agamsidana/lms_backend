@@ -20,10 +20,10 @@ export class CampaignEntity {
   @Column({ default: true })
   isActive: boolean;
 
-  @Column({ nullable: true })
+  @Column()
   startDate: Date;
 
-  @Column({ nullable: true })
+  @Column()
   endDate: Date;
 
   @OneToOne(() => DiscountCouponEntity, (discount) => discount.campaign, {

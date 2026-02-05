@@ -8,6 +8,8 @@ import {
   IsNotEmpty,
   ValidateNested,
   IsDefined,
+  Max,
+  Min,
 } from 'class-validator';
 import { Transform, Type } from 'class-transformer';
 import { DiscountType } from 'src/coupons/enum/discount-type.enum';
@@ -35,11 +37,14 @@ export class CreatePromotionDto {
 
   @ApiProperty({ example: [1, 2, 9, 15] })
   @IsArray()
+  @IsNumber({},{each:true})
   @IsNotEmpty()
   productSegmentIds: number[];
 
   @ApiProperty({ example: 10 })
   @IsNumber()
+  @Max(100)
+  @Min(1)
   @IsOptional()
   percent: number;
 

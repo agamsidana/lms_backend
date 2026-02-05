@@ -40,7 +40,7 @@ export class AdminUsersService {
 
     await this.adminUserRepository.save(adminUser);
 
-    const resetlink = 'abcd';
+    const resetlink = 'link';
 
     await this.mailService.sendPasswordReset(adminUser.email, resetlink);
   }

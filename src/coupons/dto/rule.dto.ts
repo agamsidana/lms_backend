@@ -13,7 +13,7 @@ export class RuleDto {
 
   @ApiProperty({
     enum: RuleType,
-    example: `${RuleType.WHOLE_CART} | ${RuleType.CART_CUSTOM} | ${RuleType.BULK} | ${RuleType.FREE_SHIPPING}`,
+    example: `${RuleType.WHOLE_CART} | ${RuleType.CART_CUSTOM} | ${RuleType.BULK} | ${RuleType.FREE_SHIPPING} | ${RuleType.BRAND} | ${RuleType.CATEGORY} | ${RuleType.PRODUCT}`,
   })
   @IsEnum(RuleType)
   ruleType: RuleType;

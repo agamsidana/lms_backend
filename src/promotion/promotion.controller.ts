@@ -11,13 +11,12 @@ import {
 } from '@nestjs/common';
 import { PromotionService } from './promotion.service';
 import { CreatePromotionDto } from './dto/create-promotion.dto';
-import { ApiBody, ApiOperation, ApiQuery } from '@nestjs/swagger';
+import { ApiOperation, ApiQuery } from '@nestjs/swagger';
 
 @Controller('promotion')
 export class PromotionController {
   constructor(private promotionService: PromotionService) {}
 
-  @ApiBody({ type: CreatePromotionDto })
   @ApiOperation({ summary: 'Create promotion' })
   @Post()
   async createPromotion(@Body() createPromotionDto: CreatePromotionDto) {

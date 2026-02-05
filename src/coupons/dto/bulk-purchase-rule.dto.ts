@@ -1,41 +1,12 @@
 import {
   IsNumber,
   IsOptional,
-  ValidatorConstraint,
-  ValidatorConstraintInterface,
-  ValidationArguments,
-  Validate,
   IsEnum,
+  Max,
+  Min,
 } from 'class-validator';
 import { DiscountType } from '../enum/discount-type.enum';
 
-@ValidatorConstraint({ name: 'bulkPurchaseDiscountLogic', async: false })
-class bulkPurchaseDiscountLogicValidator implements ValidatorConstraintInterface {
-  validate(_: any, args: ValidationArguments): boolean {
-    const o = args.object as BulkPurchaseRuleDto;
-
-    const valueType = o.valueType;
-
-    if (valueType == DiscountType.PERCENT) {
-      if (o.amount) return false;
-    }
-
-    if (valueType == DiscountType.AMOUNT) {
-      if (o.percent) return false;
-    }
-
-    const hasPercent = o.percent;
-    const hasAmount = o.amount;
-
-    if ((!hasPercent && !hasAmount) || (hasPercent && hasAmount)) return false;
-
-    return true;
-  }
-
-  defaultMessage(): string {
-    return 'Bulk Purchase Rule Invalid: 1) provide either amount or percent. 2) Do not combine both amount and percent 3) valueType must match provided fields';
-  }
-}
 
 export class BulkPurchaseRuleDto {
   @IsEnum(DiscountType)
@@ -48,13 +19,12 @@ export class BulkPurchaseRuleDto {
   noOfItems: number;
 
   @IsNumber()
+  @Max(100)
+  @Min(1)
   @IsOptional()
   percent: number;
 
   @IsNumber()
   @IsOptional()
   amount: number;
-
-  @Validate(bulkPurchaseDiscountLogicValidator)
-  private _: any;
 }

@@ -14,6 +14,7 @@ import { DiscountCriteriaEntity } from './entity/discount-criteria.entity';
 import { UserSegmentEntity } from './entity/user-segment.entity';
 import { ProductSegmentEntity } from './entity/product-segment.entity';
 import { ProductInteractionCriteriaEntity } from './entity/product-interaction-criteria.entity';
+import { validateCreateSegment } from './validation/segment.validation';
 
 @Injectable()
 export class SegmentService {
@@ -33,35 +34,7 @@ export class SegmentService {
       type: createSegmentDto.type,
     });
 
-    // throw an error if segment.type did not get matched with provided segment
-    if (
-      createSegmentDto.type == SegmentType.USER_SEGMENT &&
-      createSegmentDto.productSegment
-    ) {
-      throw new BadRequestException(
-        'segment type must match with provided segmentType',
-      );
-    }
-    if (
-      createSegmentDto.type == SegmentType.PRODUCT_SEGMENT &&
-      createSegmentDto.userSegment
-    ) {
-      throw new BadRequestException(
-        'segment type must match with provided segmentType',
-      );
-    }
-
-    // throw an error if both userSegment and productSegment is Present
-    if (createSegmentDto.userSegment && createSegmentDto.productSegment) {
-      throw new BadRequestException(
-        'Both userSegment and ProductSegment cannot exist together',
-      );
-    }
-
-    // throw an error if both userSegment and productSegment is not present
-    if (!createSegmentDto.userSegment && !createSegmentDto.productSegment) {
-      throw new BadRequestException('atleast one segment type must be there');
-    }
+    validateCreateSegment(createSegmentDto);
 
     //Step-2:Assign criterias to its related segment
 

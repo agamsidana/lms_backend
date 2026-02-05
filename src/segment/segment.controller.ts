@@ -18,7 +18,6 @@ export class SegmentController {
   constructor(private segmentService: SegmentService) {}
 
   @Post()
-  @ApiBody({ type: CreateSegmentDto })
   @ApiOperation({ summary: 'Create New Segment' })
   async createSegment(@Body() createSegmentDto: CreateSegmentDto) {
     return await this.segmentService.createSegment(createSegmentDto);

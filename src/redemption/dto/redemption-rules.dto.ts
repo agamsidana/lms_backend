@@ -3,10 +3,6 @@ import {
   IsEnum,
   IsNumber,
   IsOptional,
-  ValidationArguments,
-  ValidatorConstraint,
-  ValidatorConstraintInterface,
-  Validate,
   IsString,
 } from 'class-validator';
 import { RedemtionType } from '../enum/redemption-type.enum';
@@ -14,25 +10,6 @@ import { UserEligiblity } from '../enum/user-eligiblity.enum';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { ReccuringType } from '../enum/recurring-type.enum';
 
-@ValidatorConstraint({ name: 'RedemptionRulesValidator', async: false })
-class RedemptionRulesLogicValidator implements ValidatorConstraintInterface {
-  validate(_: any, args: ValidationArguments): boolean {
-    const o = args.object as RedemptionRulesDto;
-
-    const hasMaxUses = o.maxUses;
-    const hasUserLimit = o.userLimit;
-
-    if (o.isUnlimitedUses && hasMaxUses) return false;
-    if (hasUserLimit && o.userEligiblity !== UserEligiblity.LIMITUSER)
-      return false;
-
-    return true;
-  }
-
-  defaultMessage(): string {
-    return 'Redemption Rules Invalid: 1) both unlimitedUses and maxUses cannot exist together 2) userLimit can only exist in case of LIMIT USER';
-  }
-}
 
 export class RedemptionRulesDto {
   @ApiProperty()
@@ -61,7 +38,7 @@ export class RedemptionRulesDto {
   @ApiProperty()
   @IsNumber()
   @IsOptional()
-  userLimit: number;
+  userLimit?: number;
 
   @ApiProperty()
   @IsString()
@@ -82,8 +59,5 @@ export class RedemptionRulesDto {
   @ApiProperty()
   @IsOptional()
   @IsEnum(ReccuringType)
-  reccuringValidity: ReccuringType;
-
-  @Validate(RedemptionRulesLogicValidator)
-  private _: any;
+  reccuringValidity?: ReccuringType;
 }
