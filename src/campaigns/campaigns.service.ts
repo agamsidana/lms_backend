@@ -33,6 +33,7 @@ import { validateRedemptionRules } from 'src/redemption/validation/redemption-ru
 import { validateWholeCart } from 'src/coupons/validation/whole-cart.validation';
 import { validatecartTotalCustom } from 'src/coupons/validation/cart-total-custom.validation';
 import { validateBulkPurchase } from 'src/coupons/validation/bulk-purchase.validation';
+import { UpdateDiscountCampaignDto } from './dto/updateDiscount-campaign.dto';
 
 @Injectable()
 export class CampaignsService {
@@ -244,6 +245,198 @@ export class CampaignsService {
     const campaign = await this.campaignEntityRepository.findOneBy({ id });
     if (!campaign) throw new NotFoundException('campaign not found');
     return campaign;
+  }
+
+
+  private buildDiscountGraph(dto:UpdateDiscountCampaignDto) {
+
+    validateRedemptionRules(dto.redemptionRules);
+    const redemption = new RedemptionRulesEntity();
+    Object.assign(redemption, dto.redemptionRules);
+
+
+    const discount = new DiscountCouponEntity();
+    discount.discountCategory = dto.discountDetails.discountCategory;
+    discount.redemption = redemption;
+
+
+    const ruleDto = dto.discountDetails.rule;
+
+    if (ruleDto.category !== discount.discountCategory) {
+      throw new BadRequestException(
+        'Discount category and rule Category must match',
+      );
+    }
+
+    const orderRule = new OrderRuleEntity();
+    orderRule.ruleType = ruleDto.ruleType;
+
+    switch (ruleDto.ruleType) {
+      case RuleType.WHOLE_CART: {
+        const validated = validateWithDto(WholeCartRuleDto, ruleDto.ruleConfig);
+        validateWholeCart(validated);
+
+        const wholeCart = new WholeCartEntity();
+        Object.assign(wholeCart, validated);
+
+        orderRule.wholeCart = wholeCart;
+        break;
+      }
+
+      case RuleType.CART_CUSTOM: {
+        const validated = validateWithDto(
+          CartTotalCustomRuleDto,
+          ruleDto.ruleConfig,
+        );
+        validatecartTotalCustom(validated);
+
+        const cartCustom = new CartTotalCustomEntity();
+        Object.assign(cartCustom, validated);
+
+        orderRule.cartTotalCustom = cartCustom;
+        break;
+      }
+
+      case RuleType.BULK: {
+        const validated = validateWithDto(
+          BulkPurchaseRuleDto,
+          ruleDto.ruleConfig,
+        );
+        validateBulkPurchase(validated);
+
+        const bulk = new BulkPurchaseEntity();
+        Object.assign(bulk, validated);
+
+        orderRule.bulkPurchase = bulk;
+        break;
+      }
+
+      case RuleType.CATEGORY: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+
+        const validatedArray: CategoryBasedRuleDto[] = [];
+
+        arrayValue?.forEach((category) => {
+          validatedArray.push(validateWithDto(CategoryBasedRuleDto, category));
+        });
+
+        orderRule.categoryBased = validatedArray.map((dto) => {
+          const entity = new CategoryDiscountEntity();
+          Object.assign(entity, dto);
+          return entity;
+        });
+
+        break;
+      }
+
+      case RuleType.BRAND: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+
+        const validatedArray: BrandBasedRuleDto[] = [];
+
+        arrayValue?.forEach((brand) => {
+          validatedArray.push(validateWithDto(BrandBasedRuleDto, brand));
+        });
+
+        orderRule.brandBased = validatedArray.map((dto) => {
+          const entity = new BrandDiscountEntity();
+          Object.assign(entity, dto);
+          return entity;
+        });
+
+        break;
+      }
+
+      case RuleType.PRODUCT: {
+        const arrayValue = Object.values(ruleDto.ruleConfig as object).find(
+          (value) => Array.isArray(value),
+        );
+
+        const validatedArray: ProductBasedRuleDto[] = [];
+
+        arrayValue?.forEach((product) => {
+          validatedArray.push(validateWithDto(ProductBasedRuleDto, product));
+        });
+
+        orderRule.productBased = validatedArray.map((dto) => {
+          const entity = new ProductDiscountEntity();
+          Object.assign(entity, dto);
+          return entity;
+        });
+
+        break;
+      }
+
+      case RuleType.FREE_SHIPPING: {
+        const validate = validateWithDto(
+          FreeShippingRuleDto,
+          ruleDto.ruleConfig,
+        );
+
+        const shippingRule = new ShippingRuleEntity();
+        shippingRule.ruleType = RuleType.FREE_SHIPPING;
+
+        Object.assign(shippingRule, validate);
+
+        discount.shippingRule = shippingRule;
+        break;
+      }
+
+      default:
+        throw new BadRequestException(
+          `Unsupported rule type: ${ruleDto.ruleType}`,
+        );
+    }
+
+    if (discount.discountCategory === DiscountCategory.ORDER) {
+      discount.orderRule = orderRule;
+    }
+
+    return discount;
+}
+
+  async updateCampaign(id:number,updateDiscountCampaignDto:UpdateDiscountCampaignDto){
+
+    //1.Update basic Campaign fields
+    await this.campaignEntityRepository.update(id,{
+      name:updateDiscountCampaignDto.name,
+      description:updateDiscountCampaignDto.description,
+      startDate:updateDiscountCampaignDto.startDate,
+      endDate:updateDiscountCampaignDto.endDate
+    });
+
+    const campaign=await this.campaignEntityRepository.findOne({
+      where:{
+        id
+      },
+      relations:{
+        notification:true,
+        discount:true
+      }
+    });
+
+    if(!campaign){
+      throw new NotFoundException('campaign not found');
+    }
+
+
+    //2.update notifications
+    if(updateDiscountCampaignDto.notification){
+      Object.assign(campaign.notification,updateDiscountCampaignDto.notification);
+    }
+
+    //3.Discount Rebuild
+    await this.campaignEntityRepository.manager.remove(campaign.discount);
+    const discount=this.buildDiscountGraph(updateDiscountCampaignDto);
+    campaign.discount=discount;
+
+    console.log(campaign);
+
+    await this.campaignEntityRepository.save(campaign);
   }
 
   async deleteOneCampaign(id: number) {

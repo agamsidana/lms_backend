@@ -9,11 +9,13 @@ import {
   ParseIntPipe,
   Query,
   DefaultValuePipe,
+  Put,
 } from '@nestjs/common';
 import { CampaignsService } from './campaigns.service';
 import { CreateDiscountCampaignDto } from './dto/creatediscount-campaign.dto';
 import { ApiOperation, ApiQuery } from '@nestjs/swagger';
 import { AuthGaurd } from 'src/auth/gaurd/auth.gaurd';
+import { UpdateDiscountCampaignDto } from './dto/updateDiscount-campaign.dto';
 
 //@UseGuards(AuthGaurd)
 @Controller('campaigns')
@@ -45,6 +47,11 @@ export class CampaignsController {
   @Get(':id')
   async findOneCampaign(@Param('id', ParseIntPipe) id: number) {
     return await this.campaignsService.findOneCampaign(id);
+  }
+
+  @Put(':id')
+  async updateCampaign(@Param('id',ParseIntPipe) id:number,@Body() updateDiscountCampaignDto:UpdateDiscountCampaignDto){
+    return await this.campaignsService.updateCampaign(id,updateDiscountCampaignDto);
   }
 
   @ApiOperation({ summary: 'Delete a particular Campaign' })
