@@ -33,7 +33,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: 'mysql',
+        type: 'postgres',
         database: config.get('DB_NAME'),
         host: config.get('DB_HOST'),
         username: config.get('DB_USERNAME'),
