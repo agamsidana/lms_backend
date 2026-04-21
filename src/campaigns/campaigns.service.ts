@@ -237,6 +237,11 @@ export class CampaignsService {
       take: limit,
       relations: {
         notification: true,
+        discount:{
+          orderRule:true,
+          shippingRule:true,
+          redemption:true,
+        }
       },
     });
   }
@@ -401,14 +406,6 @@ export class CampaignsService {
 
   async updateCampaign(id:number,updateDiscountCampaignDto:UpdateDiscountCampaignDto){
 
-    //1.Update basic Campaign fields
-    await this.campaignEntityRepository.update(id,{
-      name:updateDiscountCampaignDto.name,
-      description:updateDiscountCampaignDto.description,
-      startDate:updateDiscountCampaignDto.startDate,
-      endDate:updateDiscountCampaignDto.endDate
-    });
-
     const campaign=await this.campaignEntityRepository.findOne({
       where:{
         id
@@ -423,6 +420,14 @@ export class CampaignsService {
       throw new NotFoundException('campaign not found');
     }
 
+    //1.Update basic Campaign fields
+    Object.assign(campaign,{
+      name:updateDiscountCampaignDto.name,
+      description:updateDiscountCampaignDto.description,
+      startDate:updateDiscountCampaignDto.startDate,
+      endDate:updateDiscountCampaignDto.endDate
+   });
+
 
     //2.update notifications
     if(updateDiscountCampaignDto.notification){
@@ -434,9 +439,10 @@ export class CampaignsService {
     const discount=this.buildDiscountGraph(updateDiscountCampaignDto);
     campaign.discount=discount;
 
-    console.log(campaign);
+    const updatedCampaign=await this.campaignEntityRepository.save(campaign);
 
-    await this.campaignEntityRepository.save(campaign);
+    return updatedCampaign;
+
   }
 
   async deleteOneCampaign(id: number) {
