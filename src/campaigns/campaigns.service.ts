@@ -238,7 +238,11 @@ export class CampaignsService {
       relations: {
         notification: true,
         discount:{
-          orderRule:true,
+          orderRule:{
+            cartTotalCustom:true,
+            bulkPurchase:true,
+            wholeCart:true
+          },
           shippingRule:true,
           redemption:true,
         }
